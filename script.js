@@ -1,164 +1,132 @@
-// Dados de exemplo — trocar pelos seus projetos (depois virão de um CMS/banco).
-const BOARDS = [
-  { id: "all", name: "Tudo" },
-  { id: "design", name: "Design" },
-  { id: "arte", name: "Arte" },
-  { id: "conteudo", name: "Conteúdo" },
+// Conteúdo de exemplo: troque pelos seus trabalhos (imagens em preto e branco, traço preto sobre papel branco).
+const $ = (s, el = document) => el.querySelector(s);
+const BLUE = "#a9d0ee";
+const S = 'stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+
+// Rabiscos-placeholder em linha preta, no mesmo espírito das suas ilustrações.
+const DOODLES = {
+  flor: `<g ${S}><path d="M50 92C50 74 48 60 50 46"/><path d="M50 72C40 63 31 65 27 71c8 5 17 5 23 1z"/>${[0, 72, 144, 216, 288].map((a) => `<circle cx="${(50 + 13 * Math.cos((a * Math.PI) / 180)).toFixed(1)}" cy="${(34 + 13 * Math.sin((a * Math.PI) / 180)).toFixed(1)}" r="9"/>`).join("")}<circle cx="50" cy="34" r="6" fill="${BLUE}"/></g>`,
+  caneca: `<g ${S}><rect x="28" y="42" width="38" height="42" rx="6" fill="${BLUE}"/><path d="M66 52c14 0 14 22 0 22"/><path d="M38 34c-4-6 4-10 0-18M50 34c-4-6 4-10 0-18"/></g>`,
+  lua: `<g ${S}><path d="M58 18a32 32 0 1 0 26 52A26 26 0 1 1 58 18z" fill="${BLUE}"/><path d="M24 22l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><circle cx="80" cy="24" r="2"/></g>`,
+  planta: `<g ${S}><path d="M34 62h32l-4 26H38z" fill="${BLUE}"/><path d="M50 62V24"/><path d="M50 46c-12-5-20-15-18-23 10 2 16 12 18 23zM50 40c12-6 20-14 18-22-10 2-16 12-18 22z"/></g>`,
+  gato: `<g ${S}><path d="M28 48l3-22 13 12M72 48l-3-22-13 12"/><circle cx="50" cy="60" r="25"/><path d="M39 57q4-4 8 0M53 57q4-4 8 0M47 67q3 3 6 0"/><path d="M22 62h12M22 68l12-2M66 62h12M66 66l12 2"/><circle cx="36" cy="66" r="3" fill="${BLUE}" stroke="none"/><circle cx="64" cy="66" r="3" fill="${BLUE}" stroke="none"/></g>`,
+  lapis: `<g ${S}><path d="M22 78l48-48 10 10-48 48z" fill="${BLUE}"/><path d="M22 78l-6 16 16-6M64 36l10 10"/></g>`,
+};
+const KEYS = Object.keys(DOODLES);
+const doodleSVG = (k, h = 100, bg = "#fff") =>
+  `<svg viewBox="0 0 100 ${h}" aria-hidden="true"><rect width="100" height="${h}" fill="${bg}"/><g transform="translate(0 ${(h - 100) / 2})">${DOODLES[k]}</g></svg>`;
+
+const FOLDERS = [
+  { id: "design", name: "Design", color: "#cfe5f6" },
+  { id: "arte", name: "Arte", color: "#a9d0ee" },
+  { id: "conteudo", name: "Conteúdo", color: "#7fb4df" },
 ];
 
-const TAGS = ["branding", "ilustração", "editorial", "motion", "tipografia", "embalagem", "social"];
-
-// Arte de exemplo gerada em SVG (substituir pelas imagens reais).
-const PAL = [
-  ["#e8d9c4", "#c2562f", "#2f3a2f"], ["#cfdcc0", "#3d5a40", "#f2c14e"], ["#f4c7b8", "#8c2f39", "#fbf8f2"],
-  ["#bcd3e0", "#1f3b57", "#e8a33d"], ["#2a2622", "#e86a3a", "#f1e6d2"], ["#efe3a8", "#5b3a29", "#d94f30"],
+const DESIGN = [
+  ["Identidade visual", "Café de bairro", "caneca"],
+  ["Capa de livro", "Editora independente", "lua"],
+  ["Embalagem", "Floricultura", "flor"],
+  ["Mascote", "Pet shop", "gato"],
 ];
-function art(seed, w, h) {
-  let s = (seed * 9301 + 49297) % 2147483647;
-  const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
-  const [bg, a, b] = PAL[(seed + Math.floor(seed / 4)) % PAL.length];
-  let g = "";
-  const t = (seed + Math.floor(seed / 6)) % 4;
-  if (t === 0) {
-    g = `<circle cx="${w * (0.3 + r() * 0.4)}" cy="${h * 0.32}" r="${w * 0.22}" fill="${a}"/>` +
-      `<path d="M0 ${h * 0.72} Q${w * 0.3} ${h * 0.52} ${w * 0.6} ${h * 0.7} T${w} ${h * 0.62} V${h} H0Z" fill="${b}"/>`;
-  } else if (t === 1) {
-    for (let i = 0; i < 7; i++) g += `<rect y="${(i * h) / 7}" width="${w}" height="${h / 14}" fill="${a}" opacity=".85"/>`;
-    g += `<circle cx="${w / 2}" cy="${h / 2}" r="${w * 0.28}" fill="${b}"/>`;
-  } else if (t === 2) {
-    for (let x = 20; x < w; x += 40) for (let y = 20; y < h; y += 40)
-      g += `<circle cx="${x}" cy="${y}" r="${4 + r() * 12}" fill="${r() > 0.5 ? a : b}"/>`;
-  } else {
-    for (let i = 0; i < 3; i++)
-      g += `<circle cx="${w * r()}" cy="${h * r()}" r="${w * (0.3 + r() * 0.3)}" fill="${i % 2 ? a : b}" opacity=".8" style="mix-blend-mode:multiply"/>`;
-  }
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="${bg}"/>${g}</svg>`;
-  return "data:image/svg+xml," + encodeURIComponent(svg);
-}
+const ART = [
+  ["Autorretrato", "self"], ["Gato de janela", "gato"], ["Noite", "lua"], ["Vaso", "planta"],
+  ["Café da manhã", "caneca"], ["Estudo de flor", "flor"], ["Ferramentas", "lapis"], ["Jardim", "planta"],
+];
+const CONTENT = ["Timelapse", "Processo", "Do rascunho à arte", "Rotina de estúdio", "Pincéis favoritos", "Desenhe comigo", "Tour do sketchbook", "Antes e depois"];
 
-const PINS = Array.from({ length: 24 }, (_, i) => {
-  const board = BOARDS[1 + (i % 3)].id;
-  const h = [300, 380, 460, 520, 340, 600][i % 6];
-  return {
-    id: i + 1,
-    board,
-    title: `Projeto ${String(i + 1).padStart(2, "0")}`,
-    desc: "Descrição curta do projeto: desafio, solução e resultado. Substitua pelo texto real.",
-    tags: [TAGS[i % TAGS.length], TAGS[(i + 3) % TAGS.length]],
-    year: 2023 + (i % 4),
-    img: art(i + 1, 400, h),
-    w: 400,
-    h,
-  };
-});
+const folderSVG = (c) => `<svg viewBox="0 0 120 92" aria-hidden="true">
+  <path d="M6 18q0-8 8-8h30l10 10h52q8 0 8 8v52q0 8-8 8H14q-8 0-8-8z" fill="${c}" stroke="#14202c" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="20" y="20" width="78" height="44" rx="3" fill="#fff" stroke="#14202c" stroke-width="2" transform="rotate(-4 60 42)"/>
+  <path d="M6 36h108v44q0 8-8 8H14q-8 0-8-8z" fill="${c}" stroke="#14202c" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>`;
 
-const state = { board: "all", tag: null, q: "" };
-let saved = new Set();
-try { saved = new Set(JSON.parse(localStorage.getItem("np-saved") || "[]")); } catch {}
+let current = "arte";
 
-const $ = (s) => document.querySelector(s);
-const boardName = (id) => BOARDS.find((b) => b.id === id)?.name ?? id;
-
-function persist() {
-  try { localStorage.setItem("np-saved", JSON.stringify([...saved])); } catch {}
-  $("#saved-count").textContent = saved.size;
-}
-
-function filtered() {
-  const q = state.q.toLowerCase();
-  return PINS.filter((p) =>
-    (state.board === "all" || (state.board === "salvos" ? saved.has(p.id) : p.board === state.board)) &&
-    (!state.tag || p.tags.includes(state.tag)) &&
-    (!q || [p.title, p.desc, ...p.tags, boardName(p.board)].join(" ").toLowerCase().includes(q))
-  );
-}
-
-function renderBoards() {
-  const list = [...BOARDS, { id: "salvos", name: "Salvos" }];
-  $("#boards").innerHTML = list.map((b) => {
-    const pins = b.id === "all" ? PINS : b.id === "salvos" ? PINS.filter((p) => saved.has(p.id)) : PINS.filter((p) => p.board === b.id);
-    const covers = pins.slice(0, 3).map((p) => `<div style="background-image:url('${p.img}')"></div>`).join("");
-    return `<button class="board ${state.board === b.id ? "is-active" : ""}" data-board="${b.id}">
-      <div class="board__cover">${covers || "<div></div>"}</div>
-      <strong>${b.name}</strong><small>${pins.length} pins</small></button>`;
-  }).join("");
-}
-
-function renderChips() {
-  $("#chips").innerHTML = [null, ...TAGS].map((t) =>
-    `<button class="chip ${state.tag === t ? "is-active" : ""}" data-tag="${t ?? ""}">${t ?? "todas"}</button>`
+function renderFolders() {
+  $("#folders").innerHTML = FOLDERS.map((f) =>
+    `<button class="folder" role="tab" aria-selected="${f.id === current}" data-folder="${f.id}">${folderSVG(f.color)}<span>${f.name}</span></button>`
   ).join("");
 }
 
-function pinHTML(p) {
-  const isSaved = saved.has(p.id);
-  return `<article class="pin" data-id="${p.id}" tabindex="0">
-    <div class="pin__media">
-      <img src="${p.img}" width="${p.w}" height="${p.h}" alt="${p.title}" loading="lazy">
-      <div class="pin__overlay">
-        <button class="btn ${isSaved ? "btn--saved" : "btn--red"}" data-save="${p.id}">${isSaved ? "Salvo" : "Salvar"}</button>
-        <span class="pin__board">${boardName(p.board)}</span>
-      </div>
-    </div>
-    <p class="pin__title">${p.title}</p>
-    <p class="pin__meta">${p.tags.join(" · ")} — ${p.year}</p>
-  </article>`;
+function artHTML() {
+  const cols = [[], [], [], []];
+  const heights = [118, 100, 140, 125, 100, 150, 112, 132];
+  ART.forEach(([title, k], i) => {
+    const media = k === "self" ? '<div class="slot-self"></div>' : doodleSVG(k, heights[i]);
+    cols[i % 4].push(`<figure class="paper art">${media}<figcaption>${title}</figcaption></figure>`);
+  });
+  return `<div class="cols">${cols.map((c) => `<div>${c.join("")}</div>`).join("")}</div>`;
 }
 
-function renderPins() {
-  const list = filtered();
-  $("#masonry").innerHTML = list.map(pinHTML).join("");
-  $("#empty").hidden = list.length > 0;
+function designHTML() {
+  return `<div class="covers">${DESIGN.map(([t, c, k]) => `<article class="cover"><a href="#trabalho">
+    <div class="paper">${doodleSVG(k, 133, "#eef6fc")}</div><h4>${t}</h4><p>${c}</p></a></article>`).join("")}</div>`;
 }
 
-function render() { renderBoards(); renderChips(); renderPins(); persist(); }
-
-function toggleSave(id) {
-  saved.has(id) ? saved.delete(id) : saved.add(id);
-  render();
-  if ($("#closeup").open) openPin(id);
+function contentHTML() {
+  const cols = [[], [], [], []];
+  CONTENT.forEach((t, i) => cols[i % 4].push(`<div class="video">
+    <svg class="bg" viewBox="0 0 100 178" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(0 30)">${DOODLES[KEYS[i % KEYS.length]]}</g></svg>
+    <button aria-label="Reproduzir ${t}" data-play><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button><p>${t}</p></div>`));
+  return `<div class="cols">${cols.map((c) => `<div>${c.join("")}</div>`).join("")}</div>`;
 }
 
-function openPin(id) {
-  const p = PINS.find((x) => x.id === id);
-  $("#cu-img").style.backgroundImage = `url('${p.img}')`;
-  $("#cu-board").textContent = boardName(p.board);
-  $("#cu-title").textContent = p.title;
-  $("#cu-desc").textContent = p.desc;
-  $("#cu-tags").innerHTML = p.tags.map((t) => `<span class="chip">${t}</span>`).join("");
-  const s = $("#cu-save");
-  s.textContent = saved.has(id) ? "Salvo" : "Salvar";
-  s.className = `btn ${saved.has(id) ? "btn--saved" : "btn--red"}`;
-  s.onclick = () => toggleSave(id);
-  $("#cu-related").innerHTML = PINS.filter((x) => x.id !== id && x.tags.some((t) => p.tags.includes(t)))
-    .slice(0, 6).map((x) => `<img src="${x.img}" alt="${x.title}" data-rel="${x.id}">`).join("");
-  if (!$("#closeup").open) $("#closeup").showModal();
+function renderPanel() {
+  const html = { design: designHTML, arte: artHTML, conteudo: contentHTML }[current]();
+  const panel = $("#panel");
+  panel.style.animation = "none"; void panel.offsetWidth; panel.style.animation = "";
+  panel.innerHTML = html + '<p class="note">Trabalhos de exemplo. Substitua pelas suas ilustrações e vídeos.</p>';
+  const slot = $(".slot-self", panel);
+  const sketch = $(".sketch");
+  if (slot && sketch) {
+    const copy = sketch.cloneNode(true);
+    copy.removeAttribute("aria-label");
+    const wrap = document.createElement("div");
+    wrap.className = "is-done";
+    wrap.appendChild(copy);
+    slot.replaceWith(wrap);
+  }
 }
 
 document.addEventListener("click", (e) => {
-  const save = e.target.closest("[data-save]");
-  if (save) { e.stopPropagation(); return toggleSave(+save.dataset.save); }
-  const board = e.target.closest("[data-board]");
-  if (board) { state.board = board.dataset.board; return render(); }
-  const chip = e.target.closest("[data-tag]");
-  if (chip) { state.tag = chip.dataset.tag || null; return render(); }
-  const rel = e.target.closest("[data-rel]");
-  if (rel) return openPin(+rel.dataset.rel);
-  const pin = e.target.closest(".pin");
-  if (pin) return openPin(+pin.dataset.id);
+  const f = e.target.closest("[data-folder]");
+  if (f) { current = f.dataset.folder; renderFolders(); renderPanel(); return; }
+  const play = e.target.closest("[data-play]");
+  if (play) play.innerHTML = play.innerHTML.includes("M7 4")
+    ? '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'
+    : '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>';
 });
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Enter" && e.target.classList?.contains("pin")) openPin(+e.target.dataset.id);
+
+// Menu no celular
+$("#menu-btn").addEventListener("click", () => {
+  const open = $("#nav").classList.toggle("is-open");
+  $("#menu-btn").setAttribute("aria-expanded", open);
 });
-$("#closeup-x").onclick = () => $("#closeup").close();
-$("#closeup").addEventListener("click", (e) => { if (e.target.id === "closeup") e.target.close(); });
-$("#search").addEventListener("input", (e) => { state.q = e.target.value; renderPins(); });
-$("#menu-btn").onclick = () => $("#nav").classList.toggle("is-open");
-document.querySelector('a[href="#salvos"]').onclick = (e) => {
-  e.preventDefault(); state.board = "salvos"; render();
-  $("#trabalho").scrollIntoView();
-};
+$("#nav").addEventListener("click", (e) => { if (e.target.closest("a")) $("#nav").classList.remove("is-open"); });
+
+// Formulário (protótipo)
 $("#form").addEventListener("submit", (e) => { e.preventDefault(); $("#form-ok").hidden = false; e.target.reset(); });
 
-document.querySelectorAll(".c").forEach((el, i) => { el.style.backgroundImage = `url('${art(101 + i, 400, 700)}')`; });
-render();
+// Autorretrato sendo desenhado, traço a traço, em loop
+(function sketchLoop() {
+  const box = $("#sketch-box");
+  const lines = box ? [...box.querySelectorAll(".sketch__lines path")] : [];
+  if (!lines.length) return;
+  const step = Math.min(0.09, 5.5 / lines.length);
+  lines.forEach((p, i) => p.style.setProperty("--d", `${(i * step).toFixed(2)}s`));
+  const total = lines.length * step + 0.9;
+  box.style.setProperty("--ink", `${(total - 1.2).toFixed(2)}s`);
+  box.style.setProperty("--shade", `${(total + 0.2).toFixed(2)}s`);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { box.classList.add("is-done"); return; }
+  const cycle = () => {
+    box.classList.remove("is-drawing", "is-done");
+    void box.offsetWidth;
+    box.classList.add("is-drawing");
+    setTimeout(() => { box.classList.replace("is-drawing", "is-done"); }, (total + 1) * 1000);
+    setTimeout(cycle, (total + 5) * 1000);
+  };
+  cycle();
+})();
+
+renderFolders();
+renderPanel();
