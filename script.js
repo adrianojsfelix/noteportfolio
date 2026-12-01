@@ -8,6 +8,34 @@ const BOARDS = [
 
 const TAGS = ["branding", "ilustração", "editorial", "motion", "tipografia", "embalagem", "social"];
 
+// Arte de exemplo gerada em SVG (substituir pelas imagens reais).
+const PAL = [
+  ["#e8d9c4", "#c2562f", "#2f3a2f"], ["#cfdcc0", "#3d5a40", "#f2c14e"], ["#f4c7b8", "#8c2f39", "#fbf8f2"],
+  ["#bcd3e0", "#1f3b57", "#e8a33d"], ["#2a2622", "#e86a3a", "#f1e6d2"], ["#efe3a8", "#5b3a29", "#d94f30"],
+];
+function art(seed, w, h) {
+  let s = (seed * 9301 + 49297) % 2147483647;
+  const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const [bg, a, b] = PAL[(seed + Math.floor(seed / 4)) % PAL.length];
+  let g = "";
+  const t = (seed + Math.floor(seed / 6)) % 4;
+  if (t === 0) {
+    g = `<circle cx="${w * (0.3 + r() * 0.4)}" cy="${h * 0.32}" r="${w * 0.22}" fill="${a}"/>` +
+      `<path d="M0 ${h * 0.72} Q${w * 0.3} ${h * 0.52} ${w * 0.6} ${h * 0.7} T${w} ${h * 0.62} V${h} H0Z" fill="${b}"/>`;
+  } else if (t === 1) {
+    for (let i = 0; i < 7; i++) g += `<rect y="${(i * h) / 7}" width="${w}" height="${h / 14}" fill="${a}" opacity=".85"/>`;
+    g += `<circle cx="${w / 2}" cy="${h / 2}" r="${w * 0.28}" fill="${b}"/>`;
+  } else if (t === 2) {
+    for (let x = 20; x < w; x += 40) for (let y = 20; y < h; y += 40)
+      g += `<circle cx="${x}" cy="${y}" r="${4 + r() * 12}" fill="${r() > 0.5 ? a : b}"/>`;
+  } else {
+    for (let i = 0; i < 3; i++)
+      g += `<circle cx="${w * r()}" cy="${h * r()}" r="${w * (0.3 + r() * 0.3)}" fill="${i % 2 ? a : b}" opacity=".8" style="mix-blend-mode:multiply"/>`;
+  }
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="${bg}"/>${g}</svg>`;
+  return "data:image/svg+xml," + encodeURIComponent(svg);
+}
+
 const PINS = Array.from({ length: 24 }, (_, i) => {
   const board = BOARDS[1 + (i % 3)].id;
   const h = [300, 380, 460, 520, 340, 600][i % 6];
@@ -18,7 +46,7 @@ const PINS = Array.from({ length: 24 }, (_, i) => {
     desc: "Descrição curta do projeto: desafio, solução e resultado. Substitua pelo texto real.",
     tags: [TAGS[i % TAGS.length], TAGS[(i + 3) % TAGS.length]],
     year: 2023 + (i % 4),
-    img: `https://picsum.photos/seed/note${i + 1}/400/${h}`,
+    img: art(i + 1, 400, h),
     w: 400,
     h,
   };
@@ -49,7 +77,7 @@ function renderBoards() {
   const list = [...BOARDS, { id: "salvos", name: "Salvos" }];
   $("#boards").innerHTML = list.map((b) => {
     const pins = b.id === "all" ? PINS : b.id === "salvos" ? PINS.filter((p) => saved.has(p.id)) : PINS.filter((p) => p.board === b.id);
-    const covers = pins.slice(0, 3).map((p) => `<div style="background-image:url(${p.img})"></div>`).join("");
+    const covers = pins.slice(0, 3).map((p) => `<div style="background-image:url('${p.img}')"></div>`).join("");
     return `<button class="board ${state.board === b.id ? "is-active" : ""}" data-board="${b.id}">
       <div class="board__cover">${covers || "<div></div>"}</div>
       <strong>${b.name}</strong><small>${pins.length} pins</small></button>`;
@@ -93,7 +121,7 @@ function toggleSave(id) {
 
 function openPin(id) {
   const p = PINS.find((x) => x.id === id);
-  $("#cu-img").style.backgroundImage = `url(${p.img})`;
+  $("#cu-img").style.backgroundImage = `url('${p.img}')`;
   $("#cu-board").textContent = boardName(p.board);
   $("#cu-title").textContent = p.title;
   $("#cu-desc").textContent = p.desc;
@@ -132,4 +160,5 @@ document.querySelector('a[href="#salvos"]').onclick = (e) => {
 };
 $("#form").addEventListener("submit", (e) => { e.preventDefault(); $("#form-ok").hidden = false; e.target.reset(); });
 
+document.querySelectorAll(".c").forEach((el, i) => { el.style.backgroundImage = `url('${art(101 + i, 400, 700)}')`; });
 render();
