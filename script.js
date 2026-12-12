@@ -1,4 +1,4 @@
-// Conteúdo de exemplo: troque pelos seus trabalhos (imagens em preto e branco, traço preto sobre papel branco).
+// Conteúdo do portfólio: artes do Google Drive (HIVVERSE) e projetos do Notion.
 const $ = (s, el = document) => el.querySelector(s);
 const BLUE = "#a9d0ee";
 const S = 'stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"';
@@ -17,22 +17,47 @@ const doodleSVG = (k, h = 100, bg = "#fff") =>
   `<svg viewBox="0 0 100 ${h}" aria-hidden="true"><rect width="100" height="${h}" fill="${bg}"/><g transform="translate(0 ${(h - 100) / 2})">${DOODLES[k]}</g></svg>`;
 
 const FOLDERS = [
-  { id: "design", name: "Design", color: "#cfe5f6" },
-  { id: "arte", name: "Arte", color: "#a9d0ee" },
-  { id: "conteudo", name: "Conteúdo", color: "#7fb4df" },
+  { id: "ilustracao", name: "Ilustração", color: "#cfe5f6" },
+  { id: "game", name: "Game Design", color: "#a9d0ee" },
+  { id: "design", name: "Design", color: "#8cc0ea" },
+  { id: "motion", name: "Motion", color: "#6aa6d8" },
 ];
 
-const DESIGN = [
-  ["Identidade visual", "Café de bairro", "caneca"],
-  ["Capa de livro", "Editora independente", "lua"],
-  ["Embalagem", "Floricultura", "flor"],
-  ["Mascote", "Pet shop", "gato"],
-];
+const H = "assets/work/hivverse/";
+
+// Ilustrações (HIVVERSE — Google Drive, pasta I L U S T R A T I O N S)
 const ART = [
-  ["Autorretrato", "self"], ["Gato de janela", "gato"], ["Noite", "lua"], ["Vaso", "planta"],
-  ["Café da manhã", "caneca"], ["Estudo de flor", "flor"], ["Ferramentas", "lapis"], ["Jardim", "planta"],
+  ["Autorretrato", "self"],
+  ["Guilherme comemorando · HIVVERSE", H + "guilherme-comemorando.webp"],
+  ["Ísis comemorando · HIVVERSE", H + "isis-comemorando.webp"],
+  ["Aline comemorando · HIVVERSE", H + "aline-comemorando.webp"],
+  ["Troféu · HIVVERSE", H + "trofeu.webp"],
+  ["Ísis reflexiva · HIVVERSE", H + "isis-reflexiva.webp"],
+  ["Guilherme no celular · HIVVERSE", H + "guilherme-celular.webp"],
+  ["Selo Escudo Completo · HIVVERSE", H + "selo-escudo.webp"],
 ];
-const CONTENT = ["Timelapse", "Processo", "Do rascunho à arte", "Rotina de estúdio", "Pincéis favoritos", "Desenhe comigo", "Tour do sketchbook", "Antes e depois"];
+
+// Projetos (Notion → Portfolio → Meus Trabalhos)
+const GAMES = [
+  ["SIM HIV", "Ilustração, UI/UX e identidade visual para um jogo aplicativo de saúde: concept art, cenários e itens gráficos."],
+  ["Hansen Academy", "Ilustração, design gráfico e UI do jogo educativo acadêmico, com personagens e cenários."],
+];
+const DESIGN = [
+  ["Cyntia Monteiro", "Identidade visual · Fisioterapia estética", "flor"],
+  ["Cartilha ilustrada", "Ilustração e diagramação · Mestrado", "lapis"],
+  ["DOXA", "Identidade visual · Psicologia & Nutrição", "lua"],
+  ["Mascote Elisa", "Ilustração · Mascote", "gato"],
+  ["Mascote Eduardo Girão", "Ilustração · Mascote", "gato"],
+  ["Ítalo Campos", "Logomarca · Psicologia", "caneca"],
+  ["Nicolle Fisioterapia", "Logomarca · Saúde", "planta"],
+  ["Linda Kersey", "Mídia kit · Estética e beleza", "flor"],
+];
+const MOTION = [
+  ["Vinheta de cerimônias", "UNINTA · Colação de grau e YouTube"],
+  ["Vinheta Compartilhando Saberes", "UNINTA · Revista científica anual"],
+  ["Cartão Sou Mais", "Identidade, campanha e vídeos de anúncio"],
+  ["Home Arquitetura", "Logomarca em movimento"],
+];
 
 const folderSVG = (c) => `<svg viewBox="0 0 120 92" aria-hidden="true">
   <path d="M6 18q0-8 8-8h30l10 10h52q8 0 8 8v52q0 8-8 8H14q-8 0-8-8z" fill="${c}" stroke="#14202c" stroke-width="2.5" stroke-linejoin="round"/>
@@ -40,7 +65,7 @@ const folderSVG = (c) => `<svg viewBox="0 0 120 92" aria-hidden="true">
   <path d="M6 36h108v44q0 8-8 8H14q-8 0-8-8z" fill="${c}" stroke="#14202c" stroke-width="2.5" stroke-linejoin="round"/>
 </svg>`;
 
-let current = "arte";
+let current = "ilustracao";
 
 function renderFolders() {
   $("#folders").innerHTML = FOLDERS.map((f) =>
@@ -50,32 +75,49 @@ function renderFolders() {
 
 function artHTML() {
   const cols = [[], [], [], []];
-  const heights = [118, 100, 140, 125, 100, 150, 112, 132];
-  ART.forEach(([title, k], i) => {
-    const media = k === "self" ? '<div class="slot-self"></div>' : doodleSVG(k, heights[i]);
+  ART.forEach(([title, src], i) => {
+    const media = src === "self" ? '<div class="slot-self"></div>' : `<img src="${src}" alt="${title}" loading="lazy">`;
     cols[i % 4].push(`<figure class="paper art">${media}<figcaption>${title}</figcaption></figure>`);
   });
-  return `<div class="cols">${cols.map((c) => `<div>${c.join("")}</div>`).join("")}</div>`;
+  return `<div class="cols">${cols.map((c) => `<div>${c.join("")}</div>`).join("")}</div>
+    <p class="note">Ilustrações do HIVVERSE: Sua Jornada de Proteção (em produção).</p>`;
+}
+
+function gameHTML() {
+  return `<article class="case">
+      <figure class="paper case__main"><img src="${H}mapa-fases.webp" alt="Mapa das fases do HIVVERSE" loading="lazy"></figure>
+      <div class="case__text">
+        <p class="caption"><svg class="i-star"><use href="#star"/></svg>Em produção · 2026</p>
+        <h3>HIVVERSE: Sua Jornada de Proteção</h3>
+        <p>Jogo educativo sobre prevenção ao HIV. Personagens, cenários, telas de história, itens e selos de conquista, todos ilustrados à mão.</p>
+        <div class="case__thumbs">
+          <img src="${H}cenario-ubs.webp" alt="Cenário: frente da UBS" loading="lazy">
+          <img src="${H}tela-historia.webp" alt="Tela de história com escolha" loading="lazy">
+        </div>
+      </div>
+    </article>
+    <div class="cards">${GAMES.map(([t, d]) => `<article class="paper card"><h4>${t}</h4><p>${d}</p></article>`).join("")}</div>`;
 }
 
 function designHTML() {
-  return `<div class="covers">${DESIGN.map(([t, c, k]) => `<article class="cover"><a href="#trabalho">
-    <div class="paper">${doodleSVG(k, 133, "#eef6fc")}</div><h4>${t}</h4><p>${c}</p></a></article>`).join("")}</div>`;
+  return `<div class="covers">${DESIGN.map(([t, c, k]) => `<article class="cover">
+    <div class="paper">${doodleSVG(k, 133, "#eef6fc")}</div><h4>${t}</h4><p>${c}</p></article>`).join("")}</div>
+    <p class="note">Projetos reais do seu Notion. As imagens deles entram na próxima etapa.</p>`;
 }
 
-function contentHTML() {
-  const cols = [[], [], [], []];
-  CONTENT.forEach((t, i) => cols[i % 4].push(`<div class="video">
-    <svg class="bg" viewBox="0 0 100 178" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(0 30)">${DOODLES[KEYS[i % KEYS.length]]}</g></svg>
-    <button aria-label="Reproduzir ${t}" data-play><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button><p>${t}</p></div>`));
-  return `<div class="cols">${cols.map((c) => `<div>${c.join("")}</div>`).join("")}</div>`;
+function motionHTML() {
+  return `<div class="cards cards--video">${MOTION.map(([t, d], i) => `<article class="video">
+    <svg class="bg" viewBox="0 0 178 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(40 0)">${DOODLES[KEYS[(i + 2) % KEYS.length]]}</g></svg>
+    <button aria-label="Reproduzir ${t}" data-play><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button>
+    <div class="video__label"><strong>${t}</strong><span>${d}</span></div></article>`).join("")}</div>
+    <p class="note">Os vídeos entram quando você me passar os arquivos ou links.</p>`;
 }
 
 function renderPanel() {
-  const html = { design: designHTML, arte: artHTML, conteudo: contentHTML }[current]();
+  const html = { ilustracao: artHTML, game: gameHTML, design: designHTML, motion: motionHTML }[current]();
   const panel = $("#panel");
   panel.style.animation = "none"; void panel.offsetWidth; panel.style.animation = "";
-  panel.innerHTML = html + '<p class="note">Trabalhos de exemplo. Substitua pelas suas ilustrações e vídeos.</p>';
+  panel.innerHTML = html;
   const slot = $(".slot-self", panel);
   const sketch = $(".sketch");
   if (slot && sketch) {
