@@ -61,23 +61,6 @@ h1 { font: 400 clamp(2.3rem, 5vw, 4rem)/1.05 var(--serif); letter-spacing: -.02e
 .welcome__art { margin: 0; padding: clamp(1rem, 3vw, 2rem); position: relative; transform: rotate(1.5deg); }
 .welcome__art figcaption { position: absolute; left: 1.25rem; bottom: .9rem; font: italic .8rem var(--serif); color: #8aa0b2; }
 
-/* game design: estudo de caso */
-.case { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(1.25rem, 3vw, 2.5rem); align-items: center; margin-bottom: 2rem; }
-.case__main { margin: 0; padding: 10px; }
-.case__main img { display: block; width: 100%; height: auto; border-radius: 10px; }
-.case h3 { font: 400 clamp(1.6rem, 3vw, 2.2rem)/1.15 var(--serif); margin: 0 0 .75rem; }
-.case__text > p:not(.caption) { margin: 0 0 1.25rem; color: var(--muted); }
-.case__thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.case__thumbs img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; border: 6px solid var(--paper); box-shadow: 0 8px 20px -14px rgba(28, 53, 80, .5); }
-.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.card { padding: 1.25rem 1.4rem; }
-.card h4 { font: 600 1.15rem var(--serif); margin: 0 0 .35rem; color: #14202c; }
-.card p { margin: 0; color: #587083; font-size: .92rem; }
-.cards--video .video { aspect-ratio: 16 / 9; }
-.video__label { position: absolute; left: 62px; bottom: 12px; right: 12px; background: var(--paper); border-radius: 12px; padding: .35rem .7rem; color: #14202c; }
-.video__label strong { display: block; font-size: .85rem; }
-.video__label span { font-size: .75rem; color: #587083; }
-
 /* desenho animado */
 .sketch { display: block; width: 100%; height: auto; aspect-ratio: 458 / 474; max-height: 62vh; margin: 0 auto; }
 .sketch__lines path { fill: none; stroke: #111; stroke-width: 1.6; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
@@ -124,7 +107,6 @@ h2 { font: 400 clamp(2rem, 4vw, 3rem)/1.1 var(--serif); margin: .25rem 0 2rem; }
 .cols > div { display: grid; gap: 16px; }
 .art { margin: 0; padding: 10px; }
 .art svg, .art img { display: block; width: 100%; height: auto; border-radius: 10px; }
-.art img { background: #fff; padding: 6px; }
 .art figcaption { font-size: .8rem; color: #587083; padding: .5rem .25rem 0; }
 
 /* design: capas */
@@ -162,14 +144,14 @@ h2 { font: 400 clamp(2rem, 4vw, 3rem)/1.1 var(--serif); margin: .25rem 0 2rem; }
   .menu-btn { display: block; }
   .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 1rem; background: var(--bg); padding: 1rem max(5vw, 16px) 1.5rem; border-bottom: 1px solid var(--line); }
   .nav.is-open { display: flex; }
-  .welcome, .bio, .footer__grid, .case { grid-template-columns: minmax(0, 1fr); }
+  .welcome, .bio, .footer__grid { grid-template-columns: minmax(0, 1fr); }
   .welcome__art { transform: rotate(1deg); }
   .bio__photo { max-width: 280px; }
   .cols, .covers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .cols > div { gap: 10px; }
   .covers { gap: 20px 12px; }
 }
-@media (max-width: 520px) { .form__row, .cards { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .form__row { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

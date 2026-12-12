@@ -14,8 +14,3 @@ python3 tools/vectorize.py assets/autorretrato-original.jpg assets/autorretrato.
 ```
 
 Depois cole o conteúdo do SVG no lugar do `<svg class="sketch">` em `index.html`. O `script.js` anima cada traço em sequência.
-
-## Conteúdo
-
-- Artes: Google Drive → I L U S T R A T I O N S → HIVVERSE GAME (otimizadas em `assets/work/hivverse/`).
-- Bio, contato e projetos: Notion → Portfolio → Meus Trabalhos.
