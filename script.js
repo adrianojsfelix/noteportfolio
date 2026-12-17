@@ -17,13 +17,25 @@ const doodleSVG = (k, h = 100, bg = "#fff") =>
   `<svg viewBox="0 0 100 ${h}" aria-hidden="true"><rect width="100" height="${h}" fill="${bg}"/><g transform="translate(0 ${(h - 100) / 2})">${DOODLES[k]}</g></svg>`;
 
 const FOLDERS = [
-  { id: "design", name: "Design", color: "#cfe5f6" },
+  { id: "game", name: "Game Design", color: "#cfe5f6" },
   { id: "arte", name: "Arte", color: "#a9d0ee" },
   { id: "conteudo", name: "Conteúdo", color: "#7fb4df" },
 ];
 
+// Projetos de Game Design. Cada projeto abre suas próprias artes.
+const H = "assets/work/hivverse/";
+const PROJECTS = {
+  hivverse: {
+    title: "HIVVerse",
+    sub: "Sua Jornada de Proteção",
+    cover: H + "logo.webp",
+    arts: [
+      { title: "Personagem Ísis", sub: "Character design", img: H + "isis-sheet.webp" },
+    ],
+  },
+};
 const DESIGN = [
-  ["Identidade visual", "Café de bairro", "caneca"],
+  ["project:hivverse"],
   ["Capa de livro", "Editora independente", "lua"],
   ["Embalagem", "Floricultura", "flor"],
   ["Mascote", "Pet shop", "gato"],
@@ -41,6 +53,7 @@ const folderSVG = (c) => `<svg viewBox="0 0 120 92" aria-hidden="true">
 </svg>`;
 
 let current = "arte";
+let project = null;
 
 function renderFolders() {
   $("#folders").innerHTML = FOLDERS.map((f) =>
@@ -59,8 +72,33 @@ function artHTML() {
 }
 
 function designHTML() {
-  return `<div class="covers">${DESIGN.map(([t, c, k]) => `<article class="cover"><a href="#trabalho">
-    <div class="paper">${doodleSVG(k, 133, "#eef6fc")}</div><h4>${t}</h4><p>${c}</p></a></article>`).join("")}</div>`;
+  return `<div class="covers">${DESIGN.map(([t, c, k]) => {
+    if (t.startsWith("project:")) {
+      const id = t.slice(8), p = PROJECTS[id];
+      return `<article class="cover"><button class="cover__btn" data-project="${id}">
+        <div class="paper cover__logo"><img src="${p.cover}" alt="${p.title}"></div><h4>${p.title}</h4><p>${p.sub} · ${p.arts.length} ${p.arts.length === 1 ? "arte" : "artes"}</p></button></article>`;
+    }
+    return `<article class="cover"><a href="#trabalho">
+    <div class="paper">${doodleSVG(k, 133, "#eef6fc")}</div><h4>${t}</h4><p>${c}</p></a></article>`;
+  }).join("")}</div>`;
+}
+
+function projectHTML(id) {
+  const p = PROJECTS[id];
+  return `<div class="project-head">
+      <button class="btn" data-back><svg class="i-star"><use href="#star"/></svg>Game Design</button>
+      <img class="project-head__logo" src="${p.cover}" alt="${p.title}">
+    </div>
+    <div class="covers">${p.arts.map((a, i) => `<article class="cover"><button class="cover__btn" data-art="${i}">
+      <div class="paper cover__art"><img src="${a.img}" alt="${a.title}" loading="lazy"></div><h4>${a.title}</h4><p>${a.sub}</p></button></article>`).join("")}</div>`;
+}
+
+function openArt(i) {
+  const a = PROJECTS[project].arts[i];
+  $("#lb-img").src = a.img;
+  $("#lb-img").alt = a.title;
+  $("#lb-title").textContent = `${a.title} · ${PROJECTS[project].title}`;
+  $("#lightbox").showModal();
 }
 
 function contentHTML() {
@@ -72,10 +110,10 @@ function contentHTML() {
 }
 
 function renderPanel() {
-  const html = { design: designHTML, arte: artHTML, conteudo: contentHTML }[current]();
+  const html = current === "game" && project ? projectHTML(project) : { game: designHTML, arte: artHTML, conteudo: contentHTML }[current]();
   const panel = $("#panel");
   panel.style.animation = "none"; void panel.offsetWidth; panel.style.animation = "";
-  panel.innerHTML = html + '<p class="note">Trabalhos de exemplo. Substitua pelas suas ilustrações e vídeos.</p>';
+  panel.innerHTML = html + (project ? "" : '<p class="note">Trabalhos de exemplo. Substitua pelas suas ilustrações e vídeos.</p>');
   const slot = $(".slot-self", panel);
   const sketch = $(".sketch");
   if (slot && sketch) {
@@ -90,7 +128,13 @@ function renderPanel() {
 
 document.addEventListener("click", (e) => {
   const f = e.target.closest("[data-folder]");
-  if (f) { current = f.dataset.folder; renderFolders(); renderPanel(); return; }
+  if (f) { current = f.dataset.folder; project = null; renderFolders(); renderPanel(); return; }
+  const pr = e.target.closest("[data-project]");
+  if (pr) { project = pr.dataset.project; renderPanel(); $("#trabalho").scrollIntoView({ block: "start" }); return; }
+  if (e.target.closest("[data-back]")) { project = null; renderPanel(); return; }
+  const art = e.target.closest("[data-art]");
+  if (art) { openArt(+art.dataset.art); return; }
+  if (e.target.closest("#lb-close") || e.target.id === "lightbox") { $("#lightbox").close(); return; }
   const play = e.target.closest("[data-play]");
   if (play) play.innerHTML = play.innerHTML.includes("M7 4")
     ? '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'
