@@ -1,7 +1,52 @@
-// Conteúdo de exemplo: troque pelos seus trabalhos (imagens em preto e branco, traço preto sobre papel branco).
+// Site bilíngue (PT / EN). Conteúdo de exemplo: troque pelos seus trabalhos.
 const $ = (s, el = document) => el.querySelector(s);
-const BLUE = "#a9d0ee";
+const BLUE = "#bfe0f7";
 const S = 'stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+
+// Textos fixos da página, por idioma
+const I18N = {
+  pt: {
+    "nav.home": "Início", "nav.about": "Sobre", "nav.work": "Trabalho", "nav.contact": "Contato",
+    "nav.homeAria": "Adriano JS Felix, início", "nav.open": "Abrir menu",
+    "hero.title": "Desenho pessoas, ideias e o que mora entre elas.",
+    "hero.quote": "“Espaço para um depoimento real de cliente.”", "hero.quoteBy": "Nome, cargo, empresa",
+    "bio.photo": "sua foto ou autorretrato", "bio.caption": "Ilustrador & designer",
+    "bio.lead": "Sou [seu nome], de [cidade]. Trabalho com ilustração, identidade visual e conteúdo. Começo tudo no papel, com linha preta, e só depois decido o resto.",
+    "bio.quote": "“Uma frase que te representa, de um livro, filme ou de você mesmo.”",
+    "work.title": "Meu trabalho", "work.top": "Voltar ao topo",
+    "work.note": "Trabalhos de exemplo. Substitua pelas suas ilustrações e vídeos.",
+    "foot.title": "Mande uma carta",
+    "foot.text": "Gostou do que viu e quer conversar sobre um projeto? Escreva aqui e vamos ver onde essa história vai dar.",
+    "foot.small": "Site desenhado por Adriano JS Felix.",
+    "form.name": "nome", "form.email": "e-mail", "form.msg": "escreva sua carta", "form.send": "Enviar",
+    "form.ok": "Protótipo: a carta ainda não é enviada de verdade.",
+    "dock.label": "Acesso rápido", "lb.close": "Fechar", "play": "Reproduzir",
+    "art.one": "arte", "art.many": "artes",
+  },
+  en: {
+    "nav.home": "Home", "nav.about": "About", "nav.work": "Work", "nav.contact": "Contact",
+    "nav.homeAria": "Adriano JS Felix, home", "nav.open": "Open menu",
+    "hero.title": "I draw people, ideas and what lives between them.",
+    "hero.quote": "“Space for a real client testimonial.”", "hero.quoteBy": "Name, role, company",
+    "bio.photo": "your photo or self-portrait", "bio.caption": "Illustrator & designer",
+    "bio.lead": "I'm [your name], from [city]. I work with illustration, visual identity and content. Everything starts on paper, in black line, and only then I decide the rest.",
+    "bio.quote": "“A line that represents you, from a book, a film or yourself.”",
+    "work.title": "My work", "work.top": "Back to top",
+    "work.note": "Sample work. Replace it with your illustrations and videos.",
+    "foot.title": "Send a letter",
+    "foot.text": "Liked what you saw and want to talk about a project? Write here and let's see where this story goes.",
+    "foot.small": "Website designed by Adriano JS Felix.",
+    "form.name": "name", "form.email": "email", "form.msg": "write your letter", "form.send": "Send",
+    "form.ok": "Prototype: the letter is not actually sent yet.",
+    "dock.label": "Quick access", "lb.close": "Close", "play": "Play",
+    "art.one": "artwork", "art.many": "artworks",
+  },
+};
+
+let lang = "pt";
+try { const saved = localStorage.getItem("ajsf-lang"); if (saved === "en" || saved === "pt") lang = saved; } catch {}
+const t = (k) => I18N[lang][k] ?? I18N.pt[k] ?? k;
+const L = (v) => (typeof v === "string" ? v : v[lang] ?? v.pt); // texto que pode ter versão PT/EN
 
 // Rabiscos-placeholder em linha preta, no mesmo espírito das suas ilustrações.
 const DOODLES = {
@@ -17,9 +62,9 @@ const doodleSVG = (k, h = 100, bg = "#fff") =>
   `<svg viewBox="0 0 100 ${h}" aria-hidden="true"><rect width="100" height="${h}" fill="${bg}"/><g transform="translate(0 ${(h - 100) / 2})">${DOODLES[k]}</g></svg>`;
 
 const FOLDERS = [
-  { id: "game", name: "Game Design", color: "#cfe5f6" },
-  { id: "arte", name: "Arte", color: "#a9d0ee" },
-  { id: "conteudo", name: "Conteúdo", color: "#7fb4df" },
+  { id: "game", name: "Game Design", color: "#dff0fc" },
+  { id: "arte", name: { pt: "Arte", en: "Art" }, color: "#bfe0f7" },
+  { id: "conteudo", name: { pt: "Conteúdo", en: "Content" }, color: "#9ccdf0" },
 ];
 
 // Projetos de Game Design. Cada projeto abre suas próprias artes.
@@ -30,21 +75,28 @@ const PROJECTS = {
     sub: "Sua Jornada de Proteção",
     cover: H + "logo.webp",
     arts: [
-      { title: "Personagem Ísis", sub: "Character design", img: H + "isis-sheet.webp" },
+      { title: { pt: "Personagem Ísis", en: "Ísis character" }, sub: "Character design", img: H + "isis-sheet.webp" },
     ],
   },
 };
 const DESIGN = [
   ["project:hivverse"],
-  ["Capa de livro", "Editora independente", "lua"],
-  ["Embalagem", "Floricultura", "flor"],
-  ["Mascote", "Pet shop", "gato"],
+  [{ pt: "Capa de livro", en: "Book cover" }, { pt: "Editora independente", en: "Independent publisher" }, "lua"],
+  [{ pt: "Embalagem", en: "Packaging" }, { pt: "Floricultura", en: "Flower shop" }, "flor"],
+  [{ pt: "Mascote", en: "Mascot" }, "Pet shop", "gato"],
 ];
 const ART = [
-  ["Autorretrato", "self"], ["Gato de janela", "gato"], ["Noite", "lua"], ["Vaso", "planta"],
-  ["Café da manhã", "caneca"], ["Estudo de flor", "flor"], ["Ferramentas", "lapis"], ["Jardim", "planta"],
+  [{ pt: "Gato de janela", en: "Window cat" }, "gato"], [{ pt: "Noite", en: "Night" }, "lua"],
+  [{ pt: "Vaso", en: "Pot plant" }, "planta"], [{ pt: "Café da manhã", en: "Breakfast" }, "caneca"],
+  [{ pt: "Estudo de flor", en: "Flower study" }, "flor"], [{ pt: "Ferramentas", en: "Tools" }, "lapis"],
+  [{ pt: "Jardim", en: "Garden" }, "planta"], [{ pt: "Gato dormindo", en: "Sleeping cat" }, "gato"],
 ];
-const CONTENT = ["Timelapse", "Processo", "Do rascunho à arte", "Rotina de estúdio", "Pincéis favoritos", "Desenhe comigo", "Tour do sketchbook", "Antes e depois"];
+const CONTENT = [
+  "Timelapse", { pt: "Processo", en: "Process" }, { pt: "Do rascunho à arte", en: "From sketch to art" },
+  { pt: "Rotina de estúdio", en: "Studio routine" }, { pt: "Pincéis favoritos", en: "Favourite brushes" },
+  { pt: "Desenhe comigo", en: "Draw with me" }, { pt: "Tour do sketchbook", en: "Sketchbook tour" },
+  { pt: "Antes e depois", en: "Before and after" },
+];
 
 const folderSVG = (c) => `<svg viewBox="0 0 120 92" aria-hidden="true">
   <path d="M6 18q0-8 8-8h30l10 10h52q8 0 8 8v52q0 8-8 8H14q-8 0-8-8z" fill="${c}" stroke="#14202c" stroke-width="2.5" stroke-linejoin="round"/>
@@ -57,7 +109,7 @@ let project = null;
 
 function renderFolders() {
   $("#folders").innerHTML = FOLDERS.map((f) =>
-    `<button class="folder" role="tab" aria-selected="${f.id === current}" data-folder="${f.id}">${folderSVG(f.color)}<span>${f.name}</span></button>`
+    `<button class="folder" role="tab" aria-selected="${f.id === current}" data-folder="${f.id}">${folderSVG(f.color)}<span>${L(f.name)}</span></button>`
   ).join("");
 }
 
@@ -65,21 +117,20 @@ function artHTML() {
   const cols = [[], [], [], []];
   const heights = [118, 100, 140, 125, 100, 150, 112, 132];
   ART.forEach(([title, k], i) => {
-    const media = k === "self" ? '<div class="slot-self"></div>' : doodleSVG(k, heights[i]);
-    cols[i % 4].push(`<figure class="paper art">${media}<figcaption>${title}</figcaption></figure>`);
+    cols[i % 4].push(`<figure class="paper art">${doodleSVG(k, heights[i])}<figcaption>${L(title)}</figcaption></figure>`);
   });
   return `<div class="cols">${cols.map((c) => `<div>${c.join("")}</div>`).join("")}</div>`;
 }
 
 function designHTML() {
-  return `<div class="covers">${DESIGN.map(([t, c, k]) => {
-    if (t.startsWith("project:")) {
-      const id = t.slice(8), p = PROJECTS[id];
+  return `<div class="covers">${DESIGN.map(([title, client, k]) => {
+    if (typeof title === "string" && title.startsWith("project:")) {
+      const id = title.slice(8), p = PROJECTS[id], n = p.arts.length;
       return `<article class="cover"><button class="cover__btn" data-project="${id}">
-        <div class="paper cover__logo"><img src="${p.cover}" alt="${p.title}"></div><h4>${p.title}</h4><p>${p.sub} · ${p.arts.length} ${p.arts.length === 1 ? "arte" : "artes"}</p></button></article>`;
+        <div class="paper cover__logo"><img src="${p.cover}" alt="${p.title}"></div><h4>${p.title}</h4><p>${p.sub} · ${n} ${n === 1 ? t("art.one") : t("art.many")}</p></button></article>`;
     }
     return `<article class="cover"><a href="#trabalho">
-    <div class="paper">${doodleSVG(k, 133, "#eef6fc")}</div><h4>${t}</h4><p>${c}</p></a></article>`;
+    <div class="paper">${doodleSVG(k, 133, "#f4faff")}</div><h4>${L(title)}</h4><p>${L(client)}</p></a></article>`;
   }).join("")}</div>`;
 }
 
@@ -90,22 +141,22 @@ function projectHTML(id) {
       <img class="project-head__logo" src="${p.cover}" alt="${p.title}">
     </div>
     <div class="covers">${p.arts.map((a, i) => `<article class="cover"><button class="cover__btn" data-art="${i}">
-      <div class="paper cover__art"><img src="${a.img}" alt="${a.title}" loading="lazy"></div><h4>${a.title}</h4><p>${a.sub}</p></button></article>`).join("")}</div>`;
+      <div class="paper cover__art"><img src="${a.img}" alt="${L(a.title)}" loading="lazy"></div><h4>${L(a.title)}</h4><p>${L(a.sub)}</p></button></article>`).join("")}</div>`;
 }
 
 function openArt(i) {
   const a = PROJECTS[project].arts[i];
   $("#lb-img").src = a.img;
-  $("#lb-img").alt = a.title;
-  $("#lb-title").textContent = `${a.title} · ${PROJECTS[project].title}`;
+  $("#lb-img").alt = L(a.title);
+  $("#lb-title").textContent = `${L(a.title)} · ${PROJECTS[project].title}`;
   $("#lightbox").showModal();
 }
 
 function contentHTML() {
   const cols = [[], [], [], []];
-  CONTENT.forEach((t, i) => cols[i % 4].push(`<div class="video">
+  CONTENT.forEach((item, i) => cols[i % 4].push(`<div class="video">
     <svg class="bg" viewBox="0 0 100 178" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(0 30)">${DOODLES[KEYS[i % KEYS.length]]}</g></svg>
-    <button aria-label="Reproduzir ${t}" data-play><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button><p>${t}</p></div>`));
+    <button aria-label="${t("play")}: ${L(item)}" data-play><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button><p>${L(item)}</p></div>`));
   return `<div class="cols">${cols.map((c) => `<div>${c.join("")}</div>`).join("")}</div>`;
 }
 
@@ -113,20 +164,25 @@ function renderPanel() {
   const html = current === "game" && project ? projectHTML(project) : { game: designHTML, arte: artHTML, conteudo: contentHTML }[current]();
   const panel = $("#panel");
   panel.style.animation = "none"; void panel.offsetWidth; panel.style.animation = "";
-  panel.innerHTML = html + (project ? "" : '<p class="note">Trabalhos de exemplo. Substitua pelas suas ilustrações e vídeos.</p>');
-  const slot = $(".slot-self", panel);
-  const sketch = $(".sketch");
-  if (slot && sketch) {
-    const copy = sketch.cloneNode(true);
-    copy.removeAttribute("aria-label");
-    const wrap = document.createElement("div");
-    wrap.className = "is-done";
-    wrap.appendChild(copy);
-    slot.replaceWith(wrap);
-  }
+  panel.innerHTML = html + (project ? "" : `<p class="note">${t("work.note")}</p>`);
+}
+
+// Troca de idioma: textos fixos (data-i18n), placeholders e rótulos acessíveis
+function applyLang(next) {
+  lang = next;
+  try { localStorage.setItem("ajsf-lang", lang); } catch {}
+  document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+  document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-ph]").forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+  document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  renderFolders();
+  renderPanel();
 }
 
 document.addEventListener("click", (e) => {
+  const lg = e.target.closest("[data-lang]");
+  if (lg) { applyLang(lg.dataset.lang); return; }
   const f = e.target.closest("[data-folder]");
   if (f) { current = f.dataset.folder; project = null; renderFolders(); renderPanel(); return; }
   const pr = e.target.closest("[data-project]");
@@ -151,26 +207,4 @@ $("#nav").addEventListener("click", (e) => { if (e.target.closest("a")) $("#nav"
 // Formulário (protótipo)
 $("#form").addEventListener("submit", (e) => { e.preventDefault(); $("#form-ok").hidden = false; e.target.reset(); });
 
-// Autorretrato sendo desenhado, traço a traço, em loop
-(function sketchLoop() {
-  const box = $("#sketch-box");
-  const lines = box ? [...box.querySelectorAll(".sketch__lines path")] : [];
-  if (!lines.length) return;
-  const step = Math.min(0.09, 5.5 / lines.length);
-  lines.forEach((p, i) => p.style.setProperty("--d", `${(i * step).toFixed(2)}s`));
-  const total = lines.length * step + 0.9;
-  box.style.setProperty("--ink", `${(total - 1.2).toFixed(2)}s`);
-  box.style.setProperty("--shade", `${(total + 0.2).toFixed(2)}s`);
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { box.classList.add("is-done"); return; }
-  const cycle = () => {
-    box.classList.remove("is-drawing", "is-done");
-    void box.offsetWidth;
-    box.classList.add("is-drawing");
-    setTimeout(() => { box.classList.replace("is-drawing", "is-done"); }, (total + 1) * 1000);
-    setTimeout(cycle, (total + 5) * 1000);
-  };
-  cycle();
-})();
-
-renderFolders();
-renderPanel();
+applyLang(lang);
