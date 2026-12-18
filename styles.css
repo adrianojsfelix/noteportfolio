@@ -38,9 +38,13 @@ a { color: inherit; }
 .top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(10px); }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--deep); z-index: 21; }
 .announce { background: var(--deep); color: #dcebf7; text-align: center; font-size: .8rem; padding: .4rem 16px; letter-spacing: .02em; }
-.header { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.header { display: flex; align-items: center; justify-content: space-between; height: 80px; }
 .logo { font: 600 1.35rem var(--serif); text-decoration: none; }
-.logo span { color: var(--blue); }
+.logo { display: block; line-height: 0; color: var(--ink); }
+.logo__sig { width: 92px; height: 67px; transition: transform .2s; }
+.logo:hover .logo__sig { transform: rotate(-4deg); }
+.i-mark { width: 22px; height: 23px; fill: currentColor; color: var(--ink); flex: none; }
+.footer__sig { display: block; width: 150px; height: 109px; color: #e6f0f8; margin-bottom: 1.25rem; }
 .nav { display: flex; align-items: center; gap: 1.5rem; font-weight: 500; font-size: .95rem; }
 .nav > a:not(.btn) { text-decoration: none; }
 .nav > a:not(.btn):hover { color: var(--blue); }
