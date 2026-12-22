@@ -1,6 +1,6 @@
 // Site bilíngue (PT / EN). Conteúdo de exemplo: troque pelos seus trabalhos.
 const $ = (s, el = document) => el.querySelector(s);
-const BLUE = "#bfe0f7";
+const BLUE = "#cfe8fb";
 const S = 'stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"';
 
 // Textos fixos da página, por idioma
@@ -21,7 +21,7 @@ const I18N = {
     "form.name": "nome", "form.email": "e-mail", "form.msg": "escreva sua carta", "form.send": "Enviar",
     "form.ok": "Protótipo: a carta ainda não é enviada de verdade.",
     "dock.label": "Acesso rápido", "lb.close": "Fechar", "play": "Reproduzir",
-    "art.one": "arte", "art.many": "artes",
+    "art.one": "arte", "art.many": "artes", "preview": "ver",
   },
   en: {
     "nav.home": "Home", "nav.about": "About", "nav.work": "Work", "nav.contact": "Contact",
@@ -39,7 +39,7 @@ const I18N = {
     "form.name": "name", "form.email": "email", "form.msg": "write your letter", "form.send": "Send",
     "form.ok": "Prototype: the letter is not actually sent yet.",
     "dock.label": "Quick access", "lb.close": "Close", "play": "Play",
-    "art.one": "artwork", "art.many": "artworks",
+    "art.one": "artwork", "art.many": "artworks", "preview": "peek",
   },
 };
 
@@ -62,9 +62,9 @@ const doodleSVG = (k, h = 100, bg = "#fff") =>
   `<svg viewBox="0 0 100 ${h}" aria-hidden="true"><rect width="100" height="${h}" fill="${bg}"/><g transform="translate(0 ${(h - 100) / 2})">${DOODLES[k]}</g></svg>`;
 
 const FOLDERS = [
-  { id: "game", name: "Game Design", color: "#dff0fc" },
-  { id: "arte", name: { pt: "Arte", en: "Art" }, color: "#bfe0f7" },
-  { id: "conteudo", name: { pt: "Conteúdo", en: "Content" }, color: "#9ccdf0" },
+  { id: "game", name: "Game Design", color: "#eef7fe" },
+  { id: "arte", name: { pt: "Arte", en: "Art" }, color: "#d8ecfb" },
+  { id: "conteudo", name: { pt: "Conteúdo", en: "Content" }, color: "#bfe0f7" },
 ];
 
 // Projetos de Game Design. Cada projeto abre suas próprias artes.
@@ -127,7 +127,7 @@ function designHTML() {
     if (typeof title === "string" && title.startsWith("project:")) {
       const id = title.slice(8), p = PROJECTS[id], n = p.arts.length;
       return `<article class="cover"><button class="cover__btn" data-project="${id}">
-        <div class="paper cover__logo"><img src="${p.cover}" alt="${p.title}"></div><h4>${p.title}</h4><p>${p.sub} · ${n} ${n === 1 ? t("art.one") : t("art.many")}</p></button></article>`;
+        <div class="paper cover__logo" data-preview="${id}"><img src="${p.cover}" alt="${p.title}">${p.arts.map((a) => `<img class="cover__slide" src="${a.img}" alt="" loading="lazy">`).join("")}<span class="cover__hint">${t("preview")}</span></div><h4>${p.title}</h4><p>${p.sub} · ${n} ${n === 1 ? t("art.one") : t("art.many")}</p></button></article>`;
     }
     return `<article class="cover"><a href="#trabalho">
     <div class="paper">${doodleSVG(k, 133, "#f4faff")}</div><h4>${L(title)}</h4><p>${L(client)}</p></a></article>`;
@@ -167,6 +167,56 @@ function renderPanel() {
   panel.innerHTML = html + (project ? "" : `<p class="note">${t("work.note")}</p>`);
 }
 
+// Capa com transição: passa pelas artes do projeto ao passar o mouse ou segurar o dedo
+let previewTimer = null, previewBox = null, heldPreview = false;
+function startPreview(box) {
+  if (previewBox === box) return;
+  stopPreview();
+  const slides = [...box.querySelectorAll(".cover__slide")];
+  if (!slides.length) return;
+  previewBox = box;
+  box.classList.add("is-previewing");
+  let i = 0;
+  slides[0].classList.add("is-on");
+  if (slides.length > 1) previewTimer = setInterval(() => {
+    slides[i].classList.remove("is-on");
+    i = (i + 1) % slides.length;
+    slides[i].classList.add("is-on");
+  }, 1400);
+}
+function stopPreview() {
+  clearInterval(previewTimer);
+  if (previewBox) {
+    previewBox.classList.remove("is-previewing");
+    previewBox.querySelectorAll(".cover__slide").forEach((s) => s.classList.remove("is-on"));
+  }
+  previewBox = null;
+}
+let holdTimer = null;
+document.addEventListener("pointerover", (e) => {
+  if (e.pointerType !== "mouse") return;
+  const box = e.target.closest("[data-preview]");
+  if (box) startPreview(box);
+});
+document.addEventListener("pointerout", (e) => {
+  if (e.pointerType !== "mouse") return;
+  const box = e.target.closest("[data-preview]");
+  if (box && !box.contains(e.relatedTarget)) stopPreview();
+});
+document.addEventListener("pointerdown", (e) => {
+  if (e.pointerType === "mouse") return;
+  const box = e.target.closest("[data-preview]");
+  if (!box) return;
+  heldPreview = false;
+  holdTimer = setTimeout(() => { heldPreview = true; startPreview(box); }, 350);
+});
+["pointerup", "pointercancel"].forEach((ev) => document.addEventListener(ev, (e) => {
+  if (e.pointerType === "mouse") return;
+  clearTimeout(holdTimer);
+  if (previewBox) stopPreview();
+}));
+document.addEventListener("contextmenu", (e) => { if (e.target.closest("[data-preview]")) e.preventDefault(); });
+
 // Troca de idioma: textos fixos (data-i18n), placeholders e rótulos acessíveis
 function applyLang(next) {
   lang = next;
@@ -186,6 +236,7 @@ document.addEventListener("click", (e) => {
   const f = e.target.closest("[data-folder]");
   if (f) { current = f.dataset.folder; project = null; renderFolders(); renderPanel(); return; }
   const pr = e.target.closest("[data-project]");
+  if (pr && heldPreview) { heldPreview = false; return; }
   if (pr) { project = pr.dataset.project; renderPanel(); $("#trabalho").scrollIntoView({ block: "start" }); return; }
   if (e.target.closest("[data-back]")) { project = null; renderPanel(); return; }
   const art = e.target.closest("[data-art]");

@@ -1,29 +1,27 @@
-/* VOICE   occasion: portfólio pessoal, calmo e caprichado
+/* VOICE   occasion: portfólio pessoal, calmo e caprichado (visual branco e azul bebê)
    IDEA    caderno de desenho: folhas brancas sobre mesa azul-céu, pastas de arquivo
    PICTURE as ilustrações em linha preta, em folhas brancas
    COLOUR  azul-céu bem claro de fundo, papel branco, tinta preta, azul claro de destaque
    TYPE    Fraunces (títulos) + Inter (texto)
    LAYOUT  menu fino no topo; frase grande; bio; pastas de trabalho; rodapé azul-claro */
 :root {
-  color-scheme: light dark;
-  --bg: light-dark(#f4faff, #0f1923);
-  --bg-2: light-dark(#e3f1fc, #152433);
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-2: #eaf5fd;
   --paper: #ffffff;
-  --ink: light-dark(#14202c, #e8f1f8);
-  --muted: light-dark(#56707f, #93a8ba);
-  --line: light-dark(#d3e8f7, #24384b);
-  --blue: light-dark(#4f9fdc, #8cc8f2);
-  --blue-soft: #bfe0f7;
-  --foot: light-dark(#d6ecfb, #16283a);
-  --field: light-dark(#ffffff, #1d3448);
-  --field-line: light-dark(#b6d8f1, #2f4a63);
+  --ink: #14202c;
+  --muted: #5b7282;
+  --line: #d4eafa;
+  --blue: #7cc0ef;
+  --blue-soft: #cfe8fb;
+  --foot: #e3f2fd;
+  --field: #ffffff;
+  --field-line: #bfe0f7;
   --whats: #25d366;
   --radius: 18px;
   --serif: "Fraunces", Georgia, serif;
   --sans: "Inter", system-ui, sans-serif;
 }
-:root[data-theme=light] { color-scheme: light; }
-:root[data-theme=dark] { color-scheme: dark; }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); overflow-x: clip; }
@@ -57,7 +55,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .menu-btn svg { width: 24px; height: 24px; }
 
 /* folha de papel */
-.paper { background: var(--paper); border-radius: var(--radius); box-shadow: 0 1px 0 var(--line), 0 12px 30px -18px rgba(40, 90, 140, .3); }
+.paper { background: var(--paper); border-radius: var(--radius); border: 1.5px solid var(--line); box-shadow: 0 14px 30px -22px rgba(60, 130, 190, .45); }
 
 /* boas-vindas */
 .welcome { padding-block: clamp(3rem, 8vw, 6.5rem) clamp(2rem, 5vw, 4rem); }
@@ -114,8 +112,14 @@ h2 { font: 400 clamp(2rem, 4vw, 3rem)/1.1 var(--serif); margin: .25rem 0 2rem; }
 /* projeto de game design: card, subpágina e visualizador */
 .cover__btn { display: block; width: 100%; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
 .cover__btn:hover .paper { transform: rotate(-1.5deg) translateY(-3px); }
-.cover__logo { display: grid; place-items: center; background: #fff; }
-.cover__logo img { width: 100%; height: auto; }
+.cover__logo { position: relative; display: grid; place-items: center; background: #fff; -webkit-touch-callout: none; user-select: none; }
+.cover__logo img { width: 100%; height: auto; transition: opacity .5s ease; }
+/* capa com transição: ao passar o mouse ou segurar o dedo, mostra o conteúdo do projeto */
+.cover__slide { position: absolute; inset: 0; width: 100%; height: 100% !important; object-fit: cover; object-position: top; opacity: 0; transition: opacity .6s ease, transform 2.4s ease; transform: scale(1.04); pointer-events: none; }
+.cover__slide.is-on { opacity: 1; transform: scale(1); }
+.is-previewing > img:first-child { opacity: 0; }
+.cover__hint { position: absolute; right: 10px; bottom: 10px; font-size: .72rem; font-weight: 600; color: #14202c; background: var(--blue-soft); border-radius: 999px; padding: .15rem .55rem; transition: opacity .3s; }
+.is-previewing .cover__hint { opacity: 0; }
 .cover__art { padding: 8px; }
 .cover__art img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 10px; }
 .project-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.75rem; }
