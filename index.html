@@ -63,7 +63,7 @@
         <a href="https://pinterest.com/adrianojsfelix" class="social" target="_blank" rel="noopener"><svg class="i-social" aria-hidden="true"><use href="#i-pinterest"/></svg>Pinterest</a>
       </div>
       <p class="quote"><span data-i18n="hero.quote">“Espaço para um depoimento real de cliente.”</span><br><small data-i18n="hero.quoteBy">Nome, cargo, empresa</small></p>
-      <p class="clients">Cliente A &nbsp;·&nbsp; Estúdio B &nbsp;·&nbsp; Marca C</p>
+      <div class="clients"><img src="assets/work/clientes/logo-mauricio-de-souza.webp" alt="Mauricio de Sousa Produções"><img src="assets/work/clientes/logo-ufc.webp" alt="UFC"><img src="assets/work/clientes/logo-ceara.webp" alt="Governo do Ceará"><img src="assets/work/clientes/logo-jose-luis.webp" alt="José Luis"><img src="assets/work/clientes/eduardo-girao-senador.webp" alt="Eduardo Girão"></div>
     </section>
 
     <!-- Bio -->
@@ -77,10 +77,9 @@
     </section>
 
     <!-- Letreiro de clientes -->
-    <div class="marquee" aria-label="Clientes">
+    <div class="marquee" data-i18n-aria="clients" aria-label="Clientes e parceiros">
       <div class="marquee__track">
-        <span>Cliente A</span><svg class="i-star"><use href="#star"/></svg><span>Estúdio B</span><svg class="i-star"><use href="#star"/></svg><span>Marca C</span><svg class="i-star"><use href="#star"/></svg><span>Editora D</span><svg class="i-star"><use href="#star"/></svg><span>Agência E</span><svg class="i-star"><use href="#star"/></svg>
-        <span>Cliente A</span><svg class="i-star"><use href="#star"/></svg><span>Estúdio B</span><svg class="i-star"><use href="#star"/></svg><span>Marca C</span><svg class="i-star"><use href="#star"/></svg><span>Editora D</span><svg class="i-star"><use href="#star"/></svg><span>Agência E</span><svg class="i-star"><use href="#star"/></svg>
+        <img src="assets/work/clientes/logo-mauricio-de-souza.webp" alt="Mauricio de Sousa Produções"><svg class="i-star"><use href="#star"/></svg><img src="assets/work/clientes/logo-ufc.webp" alt="UFC"><svg class="i-star"><use href="#star"/></svg><img src="assets/work/clientes/logo-ceara.webp" alt="Governo do Ceará"><svg class="i-star"><use href="#star"/></svg><img src="assets/work/clientes/logo-jose-luis.webp" alt="José Luis"><svg class="i-star"><use href="#star"/></svg><img src="assets/work/clientes/eduardo-girao-senador.webp" alt="Eduardo Girão"><svg class="i-star"><use href="#star"/></svg><img src="assets/work/clientes/logo-mauricio-de-souza.webp" alt="Mauricio de Sousa Produções"><svg class="i-star"><use href="#star"/></svg><img src="assets/work/clientes/logo-ufc.webp" alt="UFC"><svg class="i-star"><use href="#star"/></svg><img src="assets/work/clientes/logo-ceara.webp" alt="Governo do Ceará"><svg class="i-star"><use href="#star"/></svg><img src="assets/work/clientes/logo-jose-luis.webp" alt="José Luis"><svg class="i-star"><use href="#star"/></svg><img src="assets/work/clientes/eduardo-girao-senador.webp" alt="Eduardo Girão"><svg class="i-star"><use href="#star"/></svg>
       </div>
     </div>
 
@@ -131,7 +130,9 @@
   <!-- Visualizador de arte -->
   <dialog class="lightbox" id="lightbox">
     <button class="lightbox__x" id="lb-close" data-i18n-aria="lb.close" aria-label="Fechar">✕</button>
+    <button class="lightbox__nav lightbox__nav--prev" data-lb="-1" data-i18n-aria="lb.prev" aria-label="Anterior">‹</button>
     <img id="lb-img" alt="">
+    <button class="lightbox__nav lightbox__nav--next" data-lb="1" data-i18n-aria="lb.next" aria-label="Próxima">›</button>
     <p id="lb-title"></p>
   </dialog>
 

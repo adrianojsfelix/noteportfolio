@@ -1,7 +1,5 @@
-// Site bilíngue (PT / EN). Conteúdo de exemplo: troque pelos seus trabalhos.
+// Site bilíngue (PT / EN).
 const $ = (s, el = document) => el.querySelector(s);
-const BLUE = "#cfe8fb";
-const S = 'stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"';
 
 // Textos fixos da página, por idioma
 const I18N = {
@@ -10,17 +8,17 @@ const I18N = {
     "nav.homeAria": "Adriano JS Felix, início", "nav.open": "Abrir menu",
     "hero.title": "Desenho pessoas, ideias e o que mora entre elas.",
     "hero.quote": "“Espaço para um depoimento real de cliente.”", "hero.quoteBy": "Nome, cargo, empresa",
-    "bio.photo": "sua foto ou autorretrato", "bio.caption": "Ilustrador & designer",
+    "bio.photo": "sua foto ou autorretrato", "clients": "Clientes e parceiros", "bio.caption": "Ilustrador & designer",
     "bio.lead": "Sou [seu nome], de [cidade]. Trabalho com ilustração, identidade visual e conteúdo. Começo tudo no papel, com linha preta, e só depois decido o resto.",
     "bio.quote": "“Uma frase que te representa, de um livro, filme ou de você mesmo.”",
     "work.title": "Meu trabalho", "work.top": "Voltar ao topo",
-    "work.note": "Trabalhos de exemplo. Substitua pelas suas ilustrações e vídeos.",
+    
     "foot.title": "Mande uma carta",
     "foot.text": "Gostou do que viu e quer conversar sobre um projeto? Escreva aqui e vamos ver onde essa história vai dar.",
     "foot.small": "Site desenhado por Adriano JS Felix.",
     "form.name": "nome", "form.email": "e-mail", "form.msg": "escreva sua carta", "form.send": "Enviar",
     "form.ok": "Protótipo: a carta ainda não é enviada de verdade.",
-    "dock.label": "Acesso rápido", "lb.close": "Fechar", "play": "Reproduzir",
+    "dock.label": "Acesso rápido", "lb.close": "Fechar", "lb.prev": "Anterior", "lb.next": "Próxima",
     "art.one": "arte", "art.many": "artes", "preview": "ver",
   },
   en: {
@@ -28,17 +26,17 @@ const I18N = {
     "nav.homeAria": "Adriano JS Felix, home", "nav.open": "Open menu",
     "hero.title": "I draw people, ideas and what lives between them.",
     "hero.quote": "“Space for a real client testimonial.”", "hero.quoteBy": "Name, role, company",
-    "bio.photo": "your photo or self-portrait", "bio.caption": "Illustrator & designer",
+    "bio.photo": "your photo or self-portrait", "clients": "Clients and partners", "bio.caption": "Illustrator & designer",
     "bio.lead": "I'm [your name], from [city]. I work with illustration, visual identity and content. Everything starts on paper, in black line, and only then I decide the rest.",
     "bio.quote": "“A line that represents you, from a book, a film or yourself.”",
     "work.title": "My work", "work.top": "Back to top",
-    "work.note": "Sample work. Replace it with your illustrations and videos.",
+    
     "foot.title": "Send a letter",
     "foot.text": "Liked what you saw and want to talk about a project? Write here and let's see where this story goes.",
     "foot.small": "Website designed by Adriano JS Felix.",
     "form.name": "name", "form.email": "email", "form.msg": "write your letter", "form.send": "Send",
     "form.ok": "Prototype: the letter is not actually sent yet.",
-    "dock.label": "Quick access", "lb.close": "Close", "play": "Play",
+    "dock.label": "Quick access", "lb.close": "Close", "lb.prev": "Previous", "lb.next": "Next",
     "art.one": "artwork", "art.many": "artworks", "preview": "peek",
   },
 };
@@ -48,55 +46,68 @@ try { const saved = localStorage.getItem("ajsf-lang"); if (saved === "en" || sav
 const t = (k) => I18N[lang][k] ?? I18N.pt[k] ?? k;
 const L = (v) => (typeof v === "string" ? v : v[lang] ?? v.pt); // texto que pode ter versão PT/EN
 
-// Rabiscos-placeholder em linha preta, no mesmo espírito das suas ilustrações.
-const DOODLES = {
-  flor: `<g ${S}><path d="M50 92C50 74 48 60 50 46"/><path d="M50 72C40 63 31 65 27 71c8 5 17 5 23 1z"/>${[0, 72, 144, 216, 288].map((a) => `<circle cx="${(50 + 13 * Math.cos((a * Math.PI) / 180)).toFixed(1)}" cy="${(34 + 13 * Math.sin((a * Math.PI) / 180)).toFixed(1)}" r="9"/>`).join("")}<circle cx="50" cy="34" r="6" fill="${BLUE}"/></g>`,
-  caneca: `<g ${S}><rect x="28" y="42" width="38" height="42" rx="6" fill="${BLUE}"/><path d="M66 52c14 0 14 22 0 22"/><path d="M38 34c-4-6 4-10 0-18M50 34c-4-6 4-10 0-18"/></g>`,
-  lua: `<g ${S}><path d="M58 18a32 32 0 1 0 26 52A26 26 0 1 1 58 18z" fill="${BLUE}"/><path d="M24 22l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><circle cx="80" cy="24" r="2"/></g>`,
-  planta: `<g ${S}><path d="M34 62h32l-4 26H38z" fill="${BLUE}"/><path d="M50 62V24"/><path d="M50 46c-12-5-20-15-18-23 10 2 16 12 18 23zM50 40c12-6 20-14 18-22-10 2-16 12-18 22z"/></g>`,
-  gato: `<g ${S}><path d="M28 48l3-22 13 12M72 48l-3-22-13 12"/><circle cx="50" cy="60" r="25"/><path d="M39 57q4-4 8 0M53 57q4-4 8 0M47 67q3 3 6 0"/><path d="M22 62h12M22 68l12-2M66 62h12M66 66l12 2"/><circle cx="36" cy="66" r="3" fill="${BLUE}" stroke="none"/><circle cx="64" cy="66" r="3" fill="${BLUE}" stroke="none"/></g>`,
-  lapis: `<g ${S}><path d="M22 78l48-48 10 10-48 48z" fill="${BLUE}"/><path d="M22 78l-6 16 16-6M64 36l10 10"/></g>`,
-};
-const KEYS = Object.keys(DOODLES);
-const doodleSVG = (k, h = 100, bg = "#fff") =>
-  `<svg viewBox="0 0 100 ${h}" aria-hidden="true"><rect width="100" height="${h}" fill="${bg}"/><g transform="translate(0 ${(h - 100) / 2})">${DOODLES[k]}</g></svg>`;
+// Portfólio: categorias e projetos (artes do Google Drive, pasta Portfólio)
+const W = "assets/work/";
+const P = (dir, files) => files.map((f) => ({ img: `${W}${dir}/${f}.webp`, thumb: `${W}${dir}/${f}-t.webp` }));
 
 const FOLDERS = [
   { id: "game", name: "Game Design", color: "#eef7fe" },
-  { id: "arte", name: { pt: "Arte", en: "Art" }, color: "#d8ecfb" },
-  { id: "conteudo", name: { pt: "Conteúdo", en: "Content" }, color: "#bfe0f7" },
+  { id: "editorial", name: "Editorial", color: "#e0f0fc" },
+  { id: "novels", name: "Graphic Novels", color: "#cfe8fb" },
+  { id: "commissions", name: "Commissions", color: "#bde0f8" },
+  { id: "storyboards", name: "Storyboards", color: "#a9d6f5" },
 ];
 
-// Projetos de Game Design. Cada projeto abre suas próprias artes.
-const H = "assets/work/hivverse/";
 const PROJECTS = {
-  hivverse: {
-    title: "HIVVerse",
-    sub: "Sua Jornada de Proteção",
-    cover: H + "logo.webp",
-    arts: [
-      { title: { pt: "Personagem Ísis", en: "Ísis character" }, sub: "Character design", img: H + "isis-sheet.webp" },
-    ],
-  },
+  hivverse: { folder: "game", title: "HIVVerse", sub: { pt: "Jogo · Sua Jornada de Proteção", en: "Game · Your Protection Journey" },
+    logo: W + "hivverse/logo.webp", arts: [{ img: W + "hivverse/isis-sheet.webp", thumb: W + "hivverse/isis-sheet.webp" }] },
+  hansen: { folder: "game", title: "Hansen Academy", sub: { pt: "Jogo educativo · personagens e cenários", en: "Educational game · characters and backgrounds" },
+    arts: P("game-design/hansen-academy", ["personagens-academy-hansen-bia", "personagens-academy-hansen-almeida", "personagens-academy-hansen-celos", "personagens-academy-hansen-marly", "tela-de-escolha-de-personagem-escolha", "tela-historia-bia-4", "cenario-quarto-da-bia", "cenario-ubs-entrada-2", "cenario-fase2-consultorio-medico"]) },
+  simhiv: { folder: "game", title: "SIM HIV", sub: { pt: "Jogo de saúde · concept art e cenários", en: "Health game · concept art and backgrounds" },
+    arts: P("game-design/sim-hiv", ["personagens", "cenario-2-consultorio-medico-personagens", "cenario-1-sala-de-espera-ubs", "consultorio-de-enfermagem", "enfermeira", "acs"]) },
+
+  hanseniase: { folder: "editorial", title: { pt: "Desvendando a hanseníase", en: "Unveiling leprosy" }, sub: { pt: "Cartilha ilustrada", en: "Illustrated booklet" },
+    arts: P("books/cartilha-hanseniase", ["cartilha-clarisse-pagina-01", "cartilha-clarisse-pagina-08", "cartilha-clarisse-pagina-05", "cartilha-clarisse-pagina-12"]) },
+  pneumonia: { folder: "editorial", title: { pt: "Prevenção de pneumonia", en: "Pneumonia prevention" }, sub: { pt: "Cartilha ilustrada", en: "Illustrated booklet" },
+    arts: P("books/cartilha-pneumonia", ["capa", "000-topico-01", "000-topico-05"]) },
+  desospitalizacao: { folder: "editorial", title: { pt: "Orientações sociais", en: "Social guidance" }, sub: { pt: "Cartilha · desospitalização", en: "Booklet · hospital discharge" },
+    arts: P("books/cartilha-desospitalizacao", ["cartilha-de-orientacoes-sociais2", "0009", "0015"]) },
+  parto: { folder: "editorial", title: "#PartiuMaternidade", sub: { pt: "Cards de saúde", en: "Health cards" },
+    arts: P("books/cards-de-saude", ["card01-fases-do-trabalho-de-parto", "card2-perda-de-tampao-mucoso", "card11-sera-que-a-bolsa-estourou", "card5-voce-sabia-coloracao-do-tampao"]) },
+  medicamentos: { folder: "editorial", title: { pt: "Guia de medicamentos", en: "Medication guide" }, sub: { pt: "Capa ilustrada", en: "Illustrated cover" },
+    arts: P("books/guia-medicamentos", ["nova-capa"]) },
+  ubs: { folder: "editorial", title: { pt: "Guia de gerenciamento da UBS", en: "Health unit management guide" }, sub: { pt: "Guia ilustrado", en: "Illustrated guide" },
+    arts: P("books/guia-ubs", ["guia-de-gerenciamento-para-unidades-pdf-pagina-01", "guia-de-gerenciamento-para-unidades-pdf-pagina-15", "guia-de-gerenciamento-para-unidades-pdf-pagina-42"]) },
+  ensino: { folder: "editorial", title: { pt: "Ensino médio integrado", en: "Integrated high school" }, sub: { pt: "Capa de livro", en: "Book cover" },
+    arts: P("books/livro-ensino-medio", ["arte-capa-livro-ensino-medio-integrado-e-interdisciplinaridade"]) },
+  ocupacional: { folder: "editorial", title: { pt: "Desempenho ocupacional", en: "Occupational performance" }, sub: { pt: "Capa de manual", en: "Manual cover" },
+    arts: P("books/manual-ocupacional", ["8598685"]) },
+  msp: { folder: "editorial", title: { pt: "Turma da Mônica · MSP 90", en: "Monica's Gang · MSP 90" }, sub: { pt: "Páginas de HQ · cores", en: "Comic pages · colors" },
+    arts: P("books/msp-90-anos", ["msp90-hq-turma-da-monica-page1-jl", "msp90-hq-turma-da-monica-page2-jl", "msp90-hq-turma-da-monica-page3-jl"]) },
+  aco: { folder: "editorial", title: "Aço Forjado", sub: { pt: "HQ · arte-final e cores", en: "Comic · inks and colors" },
+    arts: P("books/aco-forjado", ["cores-01", "inks-01", "cores-04", "cores-10"]) },
+  genesis: { folder: "editorial", title: "Protocolo Genesis", sub: { pt: "Capa de HQ · cores", en: "Comic cover · colors" },
+    arts: P("books/protocolo-genesis", ["pag0000-r1"]) },
+
+  yanomami: { folder: "novels", title: "Olhos de Yanomami", sub: { pt: "Novela gráfica autoral", en: "Original graphic novel" },
+    arts: P("graphic-novels/yanomami", ["ideias-capa-olhos-de-yanomami-part-1", "a-arvore-olhos-de-yanomami", "face-yano", "004-pag-04-olhos-de-yanomami-afjs-2023", "008-pag-08-olhos-de-yanomami-afjs-2023"]) },
+
+  kent: { folder: "commissions", title: "Jonathan & Martha Kent", sub: { pt: "Cores · arte de José Luis", en: "Colors · art by José Luis" },
+    arts: P("commissions/jhonatan-e-marta-kent", ["jonathan-martha-clark-kent-jl-2025-entardecer2", "jonathan-martha-clark-kent-jl-2025"]) },
+  superman: { folder: "commissions", title: "Superman", sub: { pt: "Cores · arte de José Luis", en: "Colors · art by José Luis" },
+    arts: P("commissions/superman-de-jose-luis", ["commission-superman-jl-2022-2", "commission-superman-jl-2022-inks"]) },
+  caatinga: { folder: "commissions", title: "Caatinga Geek", sub: { pt: "Pôster", en: "Poster" },
+    arts: P("commissions/caatinga-geek", ["poster-caatingeek-jl-2024-baixa-resolucao"]) },
+  totoro: { folder: "commissions", title: { pt: "Meu Amigo Totoro", en: "My Neighbor Totoro" }, sub: { pt: "Fan art · pôster", en: "Fan art · poster" },
+    arts: P("commissions/meu-amigo-totoro", ["meu-amigo-totoro-jl-2024-lq"]) },
+  girao: { folder: "commissions", title: { pt: "Mascote Eduardo Girão", en: "Eduardo Girão mascot" }, sub: { pt: "Mascote de campanha", en: "Campaign mascot" },
+    arts: P("commissions/eduardo-girao-senador", ["mascotes-eduardo-girao", "adesivo-especial-girao-10x15cm"]) },
+  elisa: { folder: "commissions", title: { pt: "Mascote Elisa", en: "Elisa mascot" }, sub: { pt: "Mascote", en: "Mascot" },
+    arts: P("commissions/mascote-elisa", ["mascote-elisa-2"]) },
+
+  surdos: { folder: "storyboards", title: { pt: "Prevenção da violência sexual", en: "Sexual violence prevention" }, sub: { pt: "Storyboard · vídeo em Libras", en: "Storyboard · sign language video" },
+    arts: P("storyboards/jovens-surdos", ["storyboard-004", "storyboard-007", "storyboard-010", "storyboard-013"]) },
 };
-const DESIGN = [
-  ["project:hivverse"],
-  [{ pt: "Capa de livro", en: "Book cover" }, { pt: "Editora independente", en: "Independent publisher" }, "lua"],
-  [{ pt: "Embalagem", en: "Packaging" }, { pt: "Floricultura", en: "Flower shop" }, "flor"],
-  [{ pt: "Mascote", en: "Mascot" }, "Pet shop", "gato"],
-];
-const ART = [
-  [{ pt: "Gato de janela", en: "Window cat" }, "gato"], [{ pt: "Noite", en: "Night" }, "lua"],
-  [{ pt: "Vaso", en: "Pot plant" }, "planta"], [{ pt: "Café da manhã", en: "Breakfast" }, "caneca"],
-  [{ pt: "Estudo de flor", en: "Flower study" }, "flor"], [{ pt: "Ferramentas", en: "Tools" }, "lapis"],
-  [{ pt: "Jardim", en: "Garden" }, "planta"], [{ pt: "Gato dormindo", en: "Sleeping cat" }, "gato"],
-];
-const CONTENT = [
-  "Timelapse", { pt: "Processo", en: "Process" }, { pt: "Do rascunho à arte", en: "From sketch to art" },
-  { pt: "Rotina de estúdio", en: "Studio routine" }, { pt: "Pincéis favoritos", en: "Favourite brushes" },
-  { pt: "Desenhe comigo", en: "Draw with me" }, { pt: "Tour do sketchbook", en: "Sketchbook tour" },
-  { pt: "Antes e depois", en: "Before and after" },
-];
 
 const folderSVG = (c) => `<svg viewBox="0 0 120 92" aria-hidden="true">
   <path d="M6 18q0-8 8-8h30l10 10h52q8 0 8 8v52q0 8-8 8H14q-8 0-8-8z" fill="${c}" stroke="#14202c" stroke-width="2.5" stroke-linejoin="round"/>
@@ -104,7 +115,7 @@ const folderSVG = (c) => `<svg viewBox="0 0 120 92" aria-hidden="true">
   <path d="M6 36h108v44q0 8-8 8H14q-8 0-8-8z" fill="${c}" stroke="#14202c" stroke-width="2.5" stroke-linejoin="round"/>
 </svg>`;
 
-let current = "arte";
+let current = "game";
 let project = null;
 
 function renderFolders() {
@@ -113,58 +124,45 @@ function renderFolders() {
   ).join("");
 }
 
-function artHTML() {
-  const cols = [[], [], [], []];
-  const heights = [118, 100, 140, 125, 100, 150, 112, 132];
-  ART.forEach(([title, k], i) => {
-    cols[i % 4].push(`<figure class="paper art">${doodleSVG(k, heights[i])}<figcaption>${L(title)}</figcaption></figure>`);
-  });
-  return `<div class="cols">${cols.map((c) => `<div>${c.join("")}</div>`).join("")}</div>`;
-}
-
-function designHTML() {
-  return `<div class="covers">${DESIGN.map(([title, client, k]) => {
-    if (typeof title === "string" && title.startsWith("project:")) {
-      const id = title.slice(8), p = PROJECTS[id], n = p.arts.length;
-      return `<article class="cover"><button class="cover__btn" data-project="${id}">
-        <div class="paper cover__logo" data-preview="${id}"><img src="${p.cover}" alt="${p.title}">${p.arts.map((a) => `<img class="cover__slide" src="${a.img}" alt="" loading="lazy">`).join("")}<span class="cover__hint">${t("preview")}</span></div><h4>${p.title}</h4><p>${p.sub} · ${n} ${n === 1 ? t("art.one") : t("art.many")}</p></button></article>`;
-    }
-    return `<article class="cover"><a href="#trabalho">
-    <div class="paper">${doodleSVG(k, 133, "#f4faff")}</div><h4>${L(title)}</h4><p>${L(client)}</p></a></article>`;
+// Cards dos projetos de uma pasta. A capa mostra as artes ao passar o mouse ou segurar o dedo.
+function folderHTML(folder) {
+  const ids = Object.keys(PROJECTS).filter((id) => PROJECTS[id].folder === folder);
+  return `<div class="covers">${ids.map((id) => {
+    const p = PROJECTS[id], n = p.arts.length, title = L(p.title);
+    const first = p.logo
+      ? `<img class="cover__logo-img" src="${p.logo}" alt="${title}">`
+      : `<img src="${p.arts[0].thumb}" alt="${title}" loading="lazy">`;
+    const slides = (p.logo ? p.arts : p.arts.slice(1)).map((a) => `<img class="cover__slide" src="${a.thumb}" alt="" loading="lazy">`).join("");
+    const hint = slides ? `<span class="cover__hint">${t("preview")}</span>` : "";
+    return `<article class="cover"><button class="cover__btn" data-project="${id}">
+      <div class="paper cover__media${p.logo ? " cover__media--logo" : ""}" data-preview="${id}">${first}${slides}${hint}</div>
+      <h4>${title}</h4><p>${L(p.sub)} · ${n} ${n === 1 ? t("art.one") : t("art.many")}</p></button></article>`;
   }).join("")}</div>`;
 }
 
 function projectHTML(id) {
-  const p = PROJECTS[id];
+  const p = PROJECTS[id], f = FOLDERS.find((x) => x.id === p.folder), title = L(p.title);
+  const head = p.logo ? `<img class="project-head__logo" src="${p.logo}" alt="${title}">` : `<h3 class="project-head__title">${title}<small>${L(p.sub)}</small></h3>`;
   return `<div class="project-head">
-      <button class="btn" data-back><svg class="i-star"><use href="#star"/></svg>Game Design</button>
-      <img class="project-head__logo" src="${p.cover}" alt="${p.title}">
+      <button class="btn" data-back><svg class="i-star"><use href="#star"/></svg>${L(f.name)}</button>${head}
     </div>
-    <div class="covers">${p.arts.map((a, i) => `<article class="cover"><button class="cover__btn" data-art="${i}">
-      <div class="paper cover__art"><img src="${a.img}" alt="${L(a.title)}" loading="lazy"></div><h4>${L(a.title)}</h4><p>${L(a.sub)}</p></button></article>`).join("")}</div>`;
+    <div class="gallery">${p.arts.map((a, i) => `<button class="paper gallery__item" data-art="${i}" aria-label="${title} ${i + 1}">
+      <img src="${a.thumb}" alt="${title} ${i + 1}" loading="lazy"></button>`).join("")}</div>`;
 }
 
 function openArt(i) {
-  const a = PROJECTS[project].arts[i];
+  const p = PROJECTS[project], a = p.arts[i];
   $("#lb-img").src = a.img;
-  $("#lb-img").alt = L(a.title);
-  $("#lb-title").textContent = `${L(a.title)} · ${PROJECTS[project].title}`;
-  $("#lightbox").showModal();
-}
-
-function contentHTML() {
-  const cols = [[], [], [], []];
-  CONTENT.forEach((item, i) => cols[i % 4].push(`<div class="video">
-    <svg class="bg" viewBox="0 0 100 178" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(0 30)">${DOODLES[KEYS[i % KEYS.length]]}</g></svg>
-    <button aria-label="${t("play")}: ${L(item)}" data-play><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button><p>${L(item)}</p></div>`));
-  return `<div class="cols">${cols.map((c) => `<div>${c.join("")}</div>`).join("")}</div>`;
+  $("#lb-img").alt = `${L(p.title)} ${i + 1}`;
+  $("#lb-title").textContent = `${L(p.title)} · ${i + 1}/${p.arts.length}`;
+  $("#lightbox").dataset.i = i;
+  if (!$("#lightbox").open) $("#lightbox").showModal();
 }
 
 function renderPanel() {
-  const html = current === "game" && project ? projectHTML(project) : { game: designHTML, arte: artHTML, conteudo: contentHTML }[current]();
   const panel = $("#panel");
   panel.style.animation = "none"; void panel.offsetWidth; panel.style.animation = "";
-  panel.innerHTML = html + (project ? "" : `<p class="note">${t("work.note")}</p>`);
+  panel.innerHTML = project ? projectHTML(project) : folderHTML(current);
 }
 
 // Capa com transição: passa pelas artes do projeto ao passar o mouse ou segurar o dedo
@@ -242,10 +240,8 @@ document.addEventListener("click", (e) => {
   const art = e.target.closest("[data-art]");
   if (art) { openArt(+art.dataset.art); return; }
   if (e.target.closest("#lb-close") || e.target.id === "lightbox") { $("#lightbox").close(); return; }
-  const play = e.target.closest("[data-play]");
-  if (play) play.innerHTML = play.innerHTML.includes("M7 4")
-    ? '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'
-    : '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>';
+  const nav = e.target.closest("[data-lb]");
+  if (nav) { const n = PROJECTS[project].arts.length; openArt((+$("#lightbox").dataset.i + (+nav.dataset.lb) + n) % n); return; }
 });
 
 // Menu no celular
@@ -256,6 +252,13 @@ $("#menu-btn").addEventListener("click", () => {
 $("#nav").addEventListener("click", (e) => { if (e.target.closest("a")) $("#nav").classList.remove("is-open"); });
 
 // Formulário (protótipo)
+document.addEventListener("keydown", (e) => {
+  if (!$("#lightbox").open || !project) return;
+  const n = PROJECTS[project].arts.length, i = +$("#lightbox").dataset.i;
+  if (e.key === "ArrowRight") openArt((i + 1) % n);
+  if (e.key === "ArrowLeft") openArt((i - 1 + n) % n);
+});
+
 $("#form").addEventListener("submit", (e) => { e.preventDefault(); $("#form-ok").hidden = false; e.target.reset(); });
 
 applyLang(lang);
