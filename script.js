@@ -6,11 +6,11 @@ const I18N = {
   pt: {
     "nav.home": "Início", "nav.about": "Sobre", "nav.work": "Trabalho", "nav.contact": "Contato",
     "nav.homeAria": "Adriano JS Felix, início", "nav.open": "Abrir menu",
-    "hero.title": "Desenho pessoas, ideias e o que mora entre elas.",
-    "hero.quote": "“Espaço para um depoimento real de cliente.”", "hero.quoteBy": "Nome, cargo, empresa",
+    "hero.title": "Ilustro sonhos, ideias que vão além da imaginação.",
+    "hero.quote": "“Adriano é um dos melhores que conheço, um dos melhores do Brasil.”", "hero.quoteBy": "Wagner Moura, Editor, Sofisticalê",
     "bio.photo": "sua foto ou autorretrato", "clients": "Clientes e parceiros", "bio.caption": "Ilustrador & designer",
-    "bio.lead": "Sou [seu nome], de [cidade]. Trabalho com ilustração, identidade visual e conteúdo. Começo tudo no papel, com linha preta, e só depois decido o resto.",
-    "bio.quote": "“Uma frase que te representa, de um livro, filme ou de você mesmo.”",
+    "bio.lead": "Sou Adriano JS Felix. Trabalho com ilustração, tutoriais de arte e criação de histórias. Começo tudo no papel, com linha preta, e só depois decido o resto.",
+    "bio.quote": "“O homem faz o que pode, até o destino se revelar.” · O Último Samurai, 2003",
     "work.title": "Meu trabalho", "work.top": "Voltar ao topo",
     
     "foot.title": "Mande uma carta",
@@ -24,11 +24,11 @@ const I18N = {
   en: {
     "nav.home": "Home", "nav.about": "About", "nav.work": "Work", "nav.contact": "Contact",
     "nav.homeAria": "Adriano JS Felix, home", "nav.open": "Open menu",
-    "hero.title": "I draw people, ideas and what lives between them.",
-    "hero.quote": "“Space for a real client testimonial.”", "hero.quoteBy": "Name, role, company",
+    "hero.title": "I illustrate dreams, ideas that go beyond imagination.",
+    "hero.quote": "“Adriano is one of the best I know, one of the best in Brazil.”", "hero.quoteBy": "Wagner Moura, Editor, Sofisticalê",
     "bio.photo": "your photo or self-portrait", "clients": "Clients and partners", "bio.caption": "Illustrator & designer",
-    "bio.lead": "I'm [your name], from [city]. I work with illustration, visual identity and content. Everything starts on paper, in black line, and only then I decide the rest.",
-    "bio.quote": "“A line that represents you, from a book, a film or yourself.”",
+    "bio.lead": "I'm Adriano JS Felix. I work with illustration, art tutorials and storytelling. Everything starts on paper, in black line, and only then I decide the rest.",
+    "bio.quote": "“A man does what he can, until his destiny is revealed.” · The Last Samurai, 2003",
     "work.title": "My work", "work.top": "Back to top",
     
     "foot.title": "Send a letter",
