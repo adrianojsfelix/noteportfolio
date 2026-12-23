@@ -60,7 +60,8 @@ const FOLDERS = [
 
 const PROJECTS = {
   hivverse: { folder: "game", title: "HIVVerse", sub: { pt: "Jogo · Sua Jornada de Proteção", en: "Game · Your Protection Journey" },
-    logo: W + "hivverse/logo.webp", arts: [{ img: W + "hivverse/isis-sheet.webp", thumb: W + "hivverse/isis-sheet.webp" }] },
+    logo: W + "hivverse/logo.webp",
+    arts: P("hivverse", ["tela-inicial", "mapa-do-jogo", "isis-sheet", "tela-guilherme", "perfil-guilherme", "quarto-guilherme", "quarto-isis", "colegio", "cidade", "mapa-isis"]) },
   hansen: { folder: "game", title: "Hansen Academy", sub: { pt: "Jogo educativo · personagens e cenários", en: "Educational game · characters and backgrounds" },
     arts: P("game-design/hansen-academy", ["personagens-academy-hansen-bia", "personagens-academy-hansen-almeida", "personagens-academy-hansen-celos", "personagens-academy-hansen-marly", "tela-de-escolha-de-personagem-escolha", "tela-historia-bia-4", "cenario-quarto-da-bia", "cenario-ubs-entrada-2", "cenario-fase2-consultorio-medico"]) },
   simhiv: { folder: "game", title: "SIM HIV", sub: { pt: "Jogo de saúde · concept art e cenários", en: "Health game · concept art and backgrounds" },
