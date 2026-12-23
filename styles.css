@@ -71,7 +71,8 @@ h1 { font: 400 clamp(2.5rem, 6.4vw, 5.2rem)/1.04 var(--serif); letter-spacing: -
 
 /* bio */
 .bio { display: grid; grid-template-columns: minmax(0, 340px) 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; padding-block: clamp(2rem, 5vw, 4rem); }
-.bio__photo { aspect-ratio: 4 / 5; display: grid; place-items: center; border: 1.5px dashed var(--blue-soft); color: #8aa0b2; font-size: .85rem; transform: rotate(-1.5deg); }
+.bio__photo { aspect-ratio: 1; margin: 0; display: grid; place-items: center; padding: 8%; background: #fff; transform: rotate(-1.5deg); }
+.bio__photo img { width: 100%; height: auto; }
 .caption { display: flex; align-items: center; gap: .5rem; font-size: .9rem; color: var(--muted); margin: 0 0 .75rem; }
 .bio__lead { font: 400 clamp(1.25rem, 2.2vw, 1.6rem)/1.45 var(--serif); margin: 0 0 1.25rem; }
 
@@ -103,7 +104,10 @@ h2 { font: 400 clamp(2rem, 4vw, 3rem)/1.1 var(--serif); margin: .25rem 0 2rem; }
 .art figcaption { font-size: .8rem; color: #56707f; padding: .5rem .25rem 0; }
 
 /* design: capas */
-.covers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; }
+.covers { columns: 3 280px; column-gap: 20px; }
+.covers--tall { columns: 4 210px; }
+.cover { break-inside: avoid; margin-bottom: 28px; }
+.cover.cover--v .paper { aspect-ratio: 3 / 4; }
 .cover a { text-decoration: none; display: block; }
 .cover .paper { aspect-ratio: 16 / 10; overflow: hidden; padding: 14px; transition: transform .2s; }
 .cover a:hover .paper { transform: rotate(-1.5deg) translateY(-3px); }
@@ -198,7 +202,8 @@ h2 { font: 400 clamp(2rem, 4vw, 3rem)/1.1 var(--serif); margin: .25rem 0 2rem; }
   .covers { gap: 20px 12px; }
   .dock a { width: 44px; height: 44px; }
 }
-@media (max-width: 520px) { .form__row, .covers { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .covers, .covers--tall { columns: 2; column-gap: 12px; } .cover { margin-bottom: 20px; } }
+@media (max-width: 520px) { .form__row { grid-template-columns: minmax(0, 1fr); } .covers { columns: 1; } .covers--tall { columns: 2; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

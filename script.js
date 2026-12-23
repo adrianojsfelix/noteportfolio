@@ -8,7 +8,7 @@ const I18N = {
     "nav.homeAria": "Adriano JS Felix, início", "nav.open": "Abrir menu",
     "hero.title": "Ilustro sonhos, ideias que vão além da imaginação.",
     "hero.quote": "“Adriano é um dos melhores que conheço, um dos melhores do Brasil.”", "hero.quoteBy": "Wagner Moura, Editor, Sofisticalê",
-    "bio.photo": "sua foto ou autorretrato", "clients": "Clientes e parceiros", "bio.caption": "Ilustrador & designer",
+    "clients": "Clientes e parceiros", "bio.caption": "Ilustrador, Professor e Quadrinista", "bio.photoAlt": "Autorretrato de Adriano JS Felix",
     "bio.lead": "Sou Adriano JS Felix. Trabalho com ilustração, tutoriais de arte e criação de histórias. Começo tudo no papel, com linha preta, e só depois decido o resto.",
     "bio.quote": "“O homem faz o que pode, até o destino se revelar.” · O Último Samurai, 2003",
     "work.title": "Meu trabalho", "work.top": "Voltar ao topo",
@@ -26,7 +26,7 @@ const I18N = {
     "nav.homeAria": "Adriano JS Felix, home", "nav.open": "Open menu",
     "hero.title": "I illustrate dreams, ideas that go beyond imagination.",
     "hero.quote": "“Adriano is one of the best I know, one of the best in Brazil.”", "hero.quoteBy": "Wagner Moura, Editor, Sofisticalê",
-    "bio.photo": "your photo or self-portrait", "clients": "Clients and partners", "bio.caption": "Illustrator & designer",
+    "clients": "Clients and partners", "bio.caption": "Illustrator, Teacher and Comic Artist", "bio.photoAlt": "Self-portrait of Adriano JS Felix",
     "bio.lead": "I'm Adriano JS Felix. I work with illustration, art tutorials and storytelling. Everything starts on paper, in black line, and only then I decide the rest.",
     "bio.quote": "“A man does what he can, until his destiny is revealed.” · The Last Samurai, 2003",
     "work.title": "My work", "work.top": "Back to top",
@@ -92,6 +92,9 @@ const PROJECTS = {
   yanomami: { folder: "novels", title: "Olhos de Yanomami", sub: { pt: "Novela gráfica autoral", en: "Original graphic novel" },
     arts: P("graphic-novels/yanomami", ["ideias-capa-olhos-de-yanomami-part-1", "a-arvore-olhos-de-yanomami", "face-yano", "004-pag-04-olhos-de-yanomami-afjs-2023", "008-pag-08-olhos-de-yanomami-afjs-2023"]) },
 
+  pedrinho: { folder: "novels", title: "Pedrinho Braga", sub: { pt: "HQ autoral · páginas e estudos", en: "Original comic · pages and studies" },
+    arts: P("graphic-novels/pedrinho-braga", ["pagina-escola", "pagina-itapipoca", "estudos-personagens"]) },
+
   kent: { folder: "commissions", title: "Jonathan & Martha Kent", sub: { pt: "Cores · arte de José Luis", en: "Colors · art by José Luis" },
     arts: P("commissions/jhonatan-e-marta-kent", ["jonathan-martha-clark-kent-jl-2025-entardecer2", "jonathan-martha-clark-kent-jl-2025"]) },
   superman: { folder: "commissions", title: "Superman", sub: { pt: "Cores · arte de José Luis", en: "Colors · art by José Luis" },
@@ -108,6 +111,9 @@ const PROJECTS = {
   surdos: { folder: "storyboards", title: { pt: "Prevenção da violência sexual", en: "Sexual violence prevention" }, sub: { pt: "Storyboard · vídeo em Libras", en: "Storyboard · sign language video" },
     arts: P("storyboards/jovens-surdos", ["storyboard-004", "storyboard-007", "storyboard-010", "storyboard-013"]) },
 };
+
+// Capas em pé ficam em card vertical; as deitadas, em card horizontal.
+const VERTICAL = new Set(["hanseniase", "pneumonia", "desospitalizacao", "parto", "medicamentos", "ubs", "ensino", "ocupacional", "msp", "aco", "genesis", "yanomami", "pedrinho", "kent", "superman", "caatinga", "totoro", "elisa"]);
 
 const folderSVG = (c) => `<svg viewBox="0 0 120 92" aria-hidden="true">
   <path d="M6 18q0-8 8-8h30l10 10h52q8 0 8 8v52q0 8-8 8H14q-8 0-8-8z" fill="${c}" stroke="#14202c" stroke-width="2.5" stroke-linejoin="round"/>
@@ -127,14 +133,15 @@ function renderFolders() {
 // Cards dos projetos de uma pasta. A capa mostra as artes ao passar o mouse ou segurar o dedo.
 function folderHTML(folder) {
   const ids = Object.keys(PROJECTS).filter((id) => PROJECTS[id].folder === folder);
-  return `<div class="covers">${ids.map((id) => {
+  const tall = ids.filter((id) => VERTICAL.has(id)).length > ids.length / 2;
+  return `<div class="covers${tall ? " covers--tall" : ""}">${ids.map((id) => {
     const p = PROJECTS[id], n = p.arts.length, title = L(p.title);
     const first = p.logo
       ? `<img class="cover__logo-img" src="${p.logo}" alt="${title}">`
       : `<img src="${p.arts[0].thumb}" alt="${title}" loading="lazy">`;
     const slides = (p.logo ? p.arts : p.arts.slice(1)).map((a) => `<img class="cover__slide" src="${a.thumb}" alt="" loading="lazy">`).join("");
     const hint = slides ? `<span class="cover__hint">${t("preview")}</span>` : "";
-    return `<article class="cover"><button class="cover__btn" data-project="${id}">
+    return `<article class="cover${VERTICAL.has(id) ? " cover--v" : ""}"><button class="cover__btn" data-project="${id}">
       <div class="paper cover__media${p.logo ? " cover__media--logo" : ""}" data-preview="${id}">${first}${slides}${hint}</div>
       <h4>${title}</h4><p>${L(p.sub)} · ${n} ${n === 1 ? t("art.one") : t("art.many")}</p></button></article>`;
   }).join("")}</div>`;
@@ -222,6 +229,7 @@ function applyLang(next) {
   document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
   document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-ph]").forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
+  document.querySelectorAll("[data-i18n-alt]").forEach((el) => { el.alt = t(el.dataset.i18nAlt); });
   document.querySelectorAll("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
   document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   renderFolders();
