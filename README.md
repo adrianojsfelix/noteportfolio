@@ -14,3 +14,7 @@ python3 tools/vectorize.py assets/autorretrato-original.jpg assets/autorretrato.
 ```
 
 Depois cole o conteúdo do SVG no lugar do `<svg class="sketch">` em `index.html`. O `script.js` anima cada traço em sequência.
+
+## Publicação (Cloudflare Pages)
+
+Site estático, sem build. No Cloudflare: Workers & Pages → Create → Pages → Connect to Git → repositório `noteportfolio`, framework "None", build command vazio, output directory `/`. Domínio: Custom domains → `adrianojsfelix.com.br`.
