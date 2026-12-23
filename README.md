@@ -15,6 +15,10 @@ python3 tools/vectorize.py assets/autorretrato-original.jpg assets/autorretrato.
 
 Depois cole o conteúdo do SVG no lugar do `<svg class="sketch">` em `index.html`. O `script.js` anima cada traço em sequência.
 
-## Publicação (Cloudflare Pages)
+## Publicação (Cloudflare Workers)
 
-Site estático, sem build. No Cloudflare: Workers & Pages → Create → Pages → Connect to Git → repositório `noteportfolio`, framework "None", build command vazio, output directory `/`. Domínio: Custom domains → `adrianojsfelix.com.br`.
+- `public/`: o site (HTML, CSS, JS, imagens). Só essa pasta vai para o ar.
+- `worker.js`: serve o site e recebe o formulário em `/api/contact`, enviando pela Resend para contato@adrianojsfelix.com.br.
+- `wrangler.jsonc`: configuração do Worker `noteportfolio`.
+
+Cada push no branch publica sozinho pelo Cloudflare. Segredo necessário no Worker: `RESEND_API_KEY` (Settings → Variables and Secrets).

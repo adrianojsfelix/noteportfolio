@@ -117,9 +117,10 @@
           <input id="f-nome" name="nome" data-i18n-ph="form.name" placeholder="nome" aria-label="Nome">
           <input id="f-email" name="email" type="email" data-i18n-ph="form.email" placeholder="e-mail" aria-label="E-mail" required>
         </div>
+        <input class="form__hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
         <textarea id="f-msg" name="mensagem" rows="6" data-i18n-ph="form.msg" placeholder="escreva sua carta" aria-label="Mensagem" required></textarea>
         <button class="btn" type="submit"><svg class="i-star"><use href="#star"/></svg><span data-i18n="form.send">Enviar</span></button>
-        <p class="form__ok" id="form-ok" data-i18n="form.ok" hidden>Protótipo: a carta ainda não é enviada de verdade.</p>
+        <p class="form__ok" id="form-ok" role="status" hidden></p>
       </form>
     </div>
   </footer>

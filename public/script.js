@@ -17,7 +17,7 @@ const I18N = {
     "foot.text": "Gostou do que viu e quer conversar sobre um projeto? Escreva aqui e vamos ver onde essa história vai dar.",
     "foot.small": "Site desenhado por Adriano JS Felix.",
     "form.name": "nome", "form.email": "e-mail", "form.msg": "escreva sua carta", "form.send": "Enviar",
-    "form.ok": "Protótipo: a carta ainda não é enviada de verdade.",
+    "form.ok": "Carta enviada! Respondo em breve.", "form.sending": "Enviando…", "form.err": "Não foi possível enviar agora. Escreva para contato@adrianojsfelix.com.br.",
     "dock.label": "Acesso rápido", "lb.close": "Fechar", "lb.prev": "Anterior", "lb.next": "Próxima",
     "art.one": "arte", "art.many": "artes", "preview": "ver",
   },
@@ -35,7 +35,7 @@ const I18N = {
     "foot.text": "Liked what you saw and want to talk about a project? Write here and let's see where this story goes.",
     "foot.small": "Website designed by Adriano JS Felix.",
     "form.name": "name", "form.email": "email", "form.msg": "write your letter", "form.send": "Send",
-    "form.ok": "Prototype: the letter is not actually sent yet.",
+    "form.ok": "Letter sent! I'll reply soon.", "form.sending": "Sending…", "form.err": "Couldn't send right now. Write to contato@adrianojsfelix.com.br.",
     "dock.label": "Quick access", "lb.close": "Close", "lb.prev": "Previous", "lb.next": "Next",
     "art.one": "artwork", "art.many": "artworks", "preview": "peek",
   },
@@ -280,7 +280,21 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowLeft") openArt((i - 1 + n) % n);
 });
 
-$("#form").addEventListener("submit", (e) => { e.preventDefault(); $("#form-ok").hidden = false; e.target.reset(); });
+$("#form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const form = e.target, btn = form.querySelector("button[type=submit]"), out = $("#form-ok");
+  const label = btn.querySelector("span");
+  btn.disabled = true; label.textContent = t("form.sending"); out.hidden = true; out.classList.remove("is-err");
+  let ok = false;
+  try {
+    const r = await fetch("/api/contact", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+    ok = r.ok && (await r.json()).ok;
+  } catch {}
+  out.textContent = ok ? t("form.ok") : t("form.err");
+  out.classList.toggle("is-err", !ok); out.hidden = false;
+  if (ok) form.reset();
+  btn.disabled = false; label.textContent = t("form.send");
+});
 
 renderShowcase();
 applyLang(lang);

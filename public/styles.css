@@ -179,7 +179,10 @@ h2 { font: 400 clamp(2rem, 4vw, 3rem)/1.1 var(--serif); margin: .25rem 0 2rem; }
 .form input, .form textarea { font: 16px var(--sans); border: 1.5px solid var(--field-line); background: var(--field); color: var(--ink); border-radius: 12px; padding: .8rem 1rem; resize: vertical; }
 .form input::placeholder, .form textarea::placeholder { color: var(--muted); }
 .form .btn { justify-self: start; }
-.form__ok { color: var(--muted); margin: 0; }
+.form__ok { color: #1f7a4a; font-weight: 600; margin: 0; }
+.form__ok.is-err { color: #b3261e; }
+.form__hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form .btn:disabled { opacity: .6; cursor: wait; }
 
 /* acesso rápido */
 .dock { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 15; display: grid; gap: 10px; }
