@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adriano Felix | Aprenda a Desenhar</title>
+<meta name="description" content="Ebooks Como se Desenha, brushes e cursos rápidos de desenho por Adriano Felix.">
+<meta property="og:title" content="Adriano Felix | Aprenda a Desenhar">
+<meta property="og:description" content="Pegue grátis o ebook Como se Desenha — Básico I.">
+<meta property="og:image" content="https://adrianojsfelix.com.br/links/capa-basico-1.webp">
+<meta name="theme-color" content="#fbfaf6">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://adrianojsfelix.com.br/links">
+<meta property="og:url" content="https://adrianojsfelix.com.br/links">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+  /* =========================================================
+     CORES — troque aqui para mudar o visual inteiro
+     ========================================================= */
+  :root{
+    --papel:#fbfaf6;
+    --tinta:#1b1b1b;
+    --azul:#b7cbf3;
+    --azul-forte:#5f86dc;
+    --amarelo:#f7e38f;
+    --rosa:#f6b8c8;
+    --verde:#bfe6c4;
+    --cinza:#8b8b8b;
+    --rabisco:255px 18px 225px 18px / 18px 225px 18px 255px; /* borda "desenhada à mão" */
+    color-scheme: light;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--papel);
+    background-image:radial-gradient(rgba(27,27,27,.07) 1px, transparent 1px);
+    background-size:18px 18px;
+    color:var(--tinta);
+    font-family:"Nunito",system-ui,sans-serif;
+    min-height:100vh;
+    display:flex;justify-content:center;
+    padding:28px 16px 40px;
+  }
+  .wrap{width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center}
+
+  /* ---------- BANNER ---------- */
+  .banner{
+    position:relative;width:100%;aspect-ratio:2/1;
+    border:3px solid var(--tinta);border-radius:var(--rabisco);
+    box-shadow:5px 5px 0 var(--tinta);
+    background:#fff;overflow:hidden;margin-bottom:22px;
+  }
+  .slide{position:absolute;inset:0;opacity:0;transition:opacity .6s;display:block;color:inherit;text-decoration:none}
+  .slide.ativo{opacity:1;z-index:1}
+  .slide img.cheia{width:100%;height:100%;object-fit:cover;display:block}
+  /* slide padrão (capa + chamada) */
+  .hero{display:flex;height:100%;background:var(--azul)}
+  .hero .capa{height:100%;aspect-ratio:1240/1754;object-fit:cover;border-right:3px solid var(--tinta);background:#fff;flex-shrink:0}
+  .hero .txt{flex:1;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0}
+  .hero .selo{align-self:flex-start;background:var(--amarelo);border:2px solid var(--tinta);font-weight:900;font-size:11px;padding:1px 8px;text-transform:uppercase;transform:rotate(-3deg)}
+  .hero h1{font-family:"Gochi Hand",cursive;font-size:clamp(22px,6.4vw,30px);line-height:1;font-weight:400}
+  .hero p{font-size:12px;font-weight:800;line-height:1.25}
+  .hero .cta{margin-top:4px;align-self:flex-start;background:var(--tinta);color:#fff;font-weight:900;font-size:12px;padding:5px 10px;border-radius:999px}
+  .pontos{position:absolute;bottom:8px;right:10px;display:flex;gap:5px;z-index:2}
+  .pontos button{width:9px;height:9px;border-radius:50%;border:2px solid var(--tinta);background:#fff;cursor:pointer;padding:0}
+  .pontos button.ativo{background:var(--tinta)}
+
+  /* ---------- PERFIL ---------- */
+  .avatar{
+    width:92px;height:92px;border-radius:50%;background-size:86% !important;
+    border:3px solid var(--tinta);box-shadow:3px 3px 0 var(--tinta);
+    background:#fff center/cover no-repeat;
+    display:grid;place-items:center;
+    font-family:"Gochi Hand",cursive;font-size:38px;margin-bottom:10px;
+  }
+  .nome{font-family:"Gochi Hand",cursive;font-size:34px;line-height:1;font-weight:400}
+  .bio{font-weight:800;font-size:14px;text-align:center;margin-top:6px;max-width:320px}
+  .bio mark{background:linear-gradient(transparent 55%, var(--azul) 55%);color:inherit;padding:0 2px}
+
+  /* ---------- BOTÕES ---------- */
+  .links{width:100%;display:flex;flex-direction:column;gap:16px;margin-top:24px}
+  .link{
+    position:relative;display:flex;align-items:center;gap:14px;
+    padding:14px 16px;text-decoration:none;color:var(--tinta);
+    border:3px solid var(--tinta);border-radius:var(--rabisco);
+    box-shadow:4px 4px 0 var(--tinta);
+    transition:transform .12s, box-shadow .12s;
+    background:#fff;
+  }
+  a.link:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--tinta)}
+  a.link:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--tinta)}
+  a.link:focus-visible{outline:3px dashed var(--azul-forte);outline-offset:4px}
+  .link.destaque{animation:balanca 2.8s ease-in-out infinite}
+  @keyframes balanca{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-1.2deg)}94%{transform:rotate(1.2deg)}}
+  .link.embreve{opacity:.55;border-style:dashed;box-shadow:none;cursor:default}
+  .ico{font-size:26px;line-height:1;width:34px;text-align:center;flex-shrink:0}
+  .info{flex:1;min-width:0}
+  .titulo{font-weight:900;font-size:16px;text-transform:uppercase;line-height:1.15;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .sub{font-weight:700;font-size:12.5px;opacity:.75;margin-top:2px}
+  .tag{font-size:10.5px;font-weight:900;background:var(--tinta);color:#fff;padding:2px 7px;border-radius:4px;letter-spacing:.03em}
+  .seta{font-size:20px;font-weight:900}
+
+  /* ---------- REDES ---------- */
+  .redes{display:flex;gap:12px;margin-top:30px}
+  .redes a{
+    width:46px;height:46px;display:grid;place-items:center;background:#fff;color:var(--tinta);
+    border:3px solid var(--tinta);border-radius:50%;box-shadow:3px 3px 0 var(--tinta);transition:transform .12s
+  }
+  .redes a:hover{transform:translate(-2px,-2px) rotate(-6deg);background:var(--azul)}
+  .redes svg{width:21px;height:21px}
+  footer{margin-top:28px;font-size:11px;font-weight:800;color:var(--cinza);text-align:center;letter-spacing:.08em;text-transform:uppercase}
+
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="banner" id="banner" aria-label="Destaques"></div>
+
+  <div class="avatar" id="avatar" role="img" aria-label="Foto de Adriano Felix"></div>
+  <h2 class="nome" id="nome"></h2>
+  <p class="bio" id="bio"></p>
+
+  <nav class="links" id="links"></nav>
+  <div class="redes" id="redes"></div>
+
+  <footer>© <span id="ano"></span> Adriano Felix • Como se Desenha</footer>
+</div>
+
+<script>
+/* =================================================================
+   ✏️ EDITE SÓ ESTA PARTE
+   - Troque os links marcados com "COLE_AQUI".
+   - Link vazio ("")  = o botão aparece como "EM BREVE" (sem clique).
+   - Para remover um botão, apague o bloco { ... } inteiro.
+   ================================================================= */
+const CONFIG = {
+  nome: "Adriano Felix",
+  bio: 'Ilustrador que te ensina a desenhar ✏️<br><mark>Ebooks, brushes e cursos rápidos</mark>',
+  avatar: "/assets/brand/autorretrato-rosto.webp",   // sua foto (se faltar, mostra "AF")
+
+  // Banner do topo. Pode ter vários slides; eles trocam sozinhos a cada 5s.
+  //  tipo "capa": usa a capa do ebook + texto (não precisa criar arte)
+  //  tipo "imagem": uma arte pronta sua no formato 2:1 (ex.: 1200x600)
+  banner: [
+    { tipo:"capa", imagem:"/links/capa-basico-1.webp", selo:"Grátis",
+      titulo:"Como se Desenha", texto:"Básico I: mãos, pés, cabeça e blusa. Com exercícios!",
+      cta:"Baixar agora →", link:"COLE_AQUI_LINK_GUMROAD_GRATIS" },
+    // { tipo:"imagem", imagem:"banner-brushes.webp", alt:"Pack de brushes", link:"" },
+  ],
+
+  botoes: [
+    { icone:"🎁", titulo:"Ebook grátis", tag:"Grátis", destaque:true,
+      sub:"Como se Desenha: Básico I", link:"COLE_AQUI_LINK_GUMROAD_GRATIS", cor:"var(--azul)" },
+    { icone:"📘", titulo:"Ebook completo", tag:"Cupom no grátis",
+      sub:"Truques, macetes e exercícios", link:"COLE_AQUI_LINK_GUMROAD_COMPLETO", cor:"var(--amarelo)" },
+    { icone:"🖌️", titulo:"Brushes", tag:"Em breve",
+      sub:"Os pincéis que eu uso nas artes", link:"", cor:"var(--rosa)" },
+    { icone:"⚡", titulo:"Cursos rápidos", tag:"Em breve",
+      sub:"Aulas curtas e direto ao ponto", link:"", cor:"var(--verde)" },
+    { icone:"▶️", titulo:"Canal no YouTube", tag:"Em breve",
+      sub:"Desenhos e tutoriais em vídeo", link:"", cor:"#fff" },
+    { icone:"📌", titulo:"Tutoriais no Pinterest",
+      sub:"Dicas e estudos de desenho grátis", link:"https://br.pinterest.com/adrianojsfelix/", cor:"#fff" },
+    { icone:"🎨", titulo:"Portfólio", tag:"Site",
+      sub:"Ilustração, game art e quadrinhos", link:"https://adrianojsfelix.com.br", cor:"var(--azul)" },
+  ],
+
+  redes: {
+    instagram: "https://www.instagram.com/adrianojsfelix/",
+    pinterest: "https://br.pinterest.com/adrianojsfelix/",
+    youtube:   "",                                   // cole quando o canal existir
+    email:     "contato@adrianojsfelix.com.br",
+  },
+};
+/* ======================= fim da parte editável ======================= */
+
+const ok = (u) => u && !u.startsWith("COLE_AQUI");
+const $ = (id) => document.getElementById(id);
+
+// perfil
+$("nome").textContent = CONFIG.nome;
+$("bio").innerHTML = CONFIG.bio;
+$("ano").textContent = new Date().getFullYear();
+const av = $("avatar"), teste = new Image();
+teste.onload = () => { av.style.backgroundImage = `url("${CONFIG.avatar}")`; };
+teste.onerror = () => { av.textContent = "AF"; av.style.background = "var(--azul)"; };
+teste.src = CONFIG.avatar;
+
+// banner
+const banner = $("banner");
+CONFIG.banner.forEach((s, i) => {
+  const el = document.createElement(ok(s.link) ? "a" : "div");
+  el.className = "slide" + (i === 0 ? " ativo" : "");
+  if (ok(s.link)) { el.href = s.link; el.target = "_blank"; el.rel = "noopener"; }
+  if (s.tipo === "imagem") {
+    el.innerHTML = `<img class="cheia" src="${s.imagem}" alt="${s.alt || ""}">`;
+  } else {
+    el.innerHTML = `<div class="hero">
+        <img class="capa" src="${s.imagem}" alt="Capa do ebook ${s.titulo}">
+        <div class="txt">
+          ${s.selo ? `<span class="selo">${s.selo}</span>` : ""}
+          <h1>${s.titulo}</h1><p>${s.texto}</p>
+          ${s.cta ? `<span class="cta">${s.cta}</span>` : ""}
+        </div></div>`;
+  }
+  banner.appendChild(el);
+});
+if (CONFIG.banner.length > 1) {
+  const slides = [...banner.querySelectorAll(".slide")];
+  const pts = document.createElement("div"); pts.className = "pontos";
+  let atual = 0;
+  const ir = (n) => {
+    slides[atual].classList.remove("ativo"); pts.children[atual].classList.remove("ativo");
+    atual = n; slides[atual].classList.add("ativo"); pts.children[atual].classList.add("ativo");
+  };
+  slides.forEach((_, i) => {
+    const b = document.createElement("button");
+    b.setAttribute("aria-label", "Slide " + (i + 1));
+    if (i === 0) b.className = "ativo";
+    b.onclick = () => ir(i);
+    pts.appendChild(b);
+  });
+  banner.appendChild(pts);
+  setInterval(() => ir((atual + 1) % slides.length), 5000);
+}
+
+// botões
+const lista = $("links");
+CONFIG.botoes.forEach((b) => {
+  const ativo = ok(b.link);
+  const el = document.createElement(ativo ? "a" : "div");
+  el.className = "link" + (ativo ? "" : " embreve") + (b.destaque && ativo ? " destaque" : "");
+  el.style.background = b.cor || "#fff";
+  if (ativo) { el.href = b.link; el.target = "_blank"; el.rel = "noopener"; }
+  const tag = ativo ? b.tag : (b.tag || "Em breve");
+  el.innerHTML = `<span class="ico" aria-hidden="true">${b.icone}</span>
+    <span class="info">
+      <span class="titulo">${b.titulo}${tag ? `<span class="tag">${tag}</span>` : ""}</span>
+      <span class="sub">${b.sub}</span>
+    </span>${ativo ? '<span class="seta" aria-hidden="true">→</span>' : ""}`;
+  lista.appendChild(el);
+});
+
+// redes
+const ICONES = {
+  instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>',
+  pinterest:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.3-5.4s-.3-.7-.3-1.6c0-1.5.9-2.7 2-2.7.9 0 1.4.7 1.4 1.5 0 .9-.6 2.3-.9 3.6-.3 1.1.5 2 1.6 2 1.9 0 3.4-2 3.4-5 0-2.6-1.9-4.4-4.5-4.4-3.1 0-4.9 2.3-4.9 4.7 0 .9.4 1.9.8 2.5.1.1.1.2.1.3l-.3 1.2c0 .2-.2.3-.4.2-1.4-.6-2.2-2.6-2.2-4.2 0-3.4 2.5-6.6 7.2-6.6 3.8 0 6.7 2.7 6.7 6.3 0 3.7-2.4 6.8-5.6 6.8-1.1 0-2.2-.6-2.5-1.3l-.7 2.6c-.2.9-.9 2.1-1.4 2.9A10 10 0 1 0 12 2z"/></svg>',
+  youtube:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9L15.5 12z"/></svg>',
+  email:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>',
+};
+const redes = $("redes");
+Object.entries(CONFIG.redes).forEach(([nome, url]) => {
+  if (!url) return;
+  const a = document.createElement("a");
+  a.href = nome === "email" ? "mailto:" + url : url;
+  if (nome !== "email") { a.target = "_blank"; a.rel = "noopener"; }
+  a.setAttribute("aria-label", nome);
+  a.innerHTML = ICONES[nome];
+  redes.appendChild(a);
+});
+</script>
+</body>
+</html>
