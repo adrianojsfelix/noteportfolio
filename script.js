@@ -141,9 +141,8 @@ function folderHTML(folder) {
       ? `<img class="cover__logo-img" src="${p.logo}" alt="${title}">`
       : `<img src="${p.arts[0].thumb}" alt="${title}" loading="lazy">`;
     const slides = (p.logo ? p.arts : p.arts.slice(1)).map((a) => `<img class="cover__slide" src="${a.thumb}" alt="" loading="lazy">`).join("");
-    const hint = slides ? `<span class="cover__hint">${t("preview")}</span>` : "";
     return `<article class="cover${VERTICAL.has(id) ? " cover--v" : ""}"><button class="cover__btn" data-project="${id}">
-      <div class="paper cover__media${p.logo ? " cover__media--logo" : ""}" data-preview="${id}">${first}${slides}${hint}</div>
+      <div class="paper cover__media${p.logo ? " cover__media--logo" : ""}" data-preview="${id}">${first}${slides}</div>
       <h4>${title}</h4><p>${L(p.sub)} · ${n} ${n === 1 ? t("art.one") : t("art.many")}</p></button></article>`;
   }).join("")}</div>`;
 }
@@ -171,57 +170,65 @@ function renderPanel() {
   const panel = $("#panel");
   panel.style.animation = "none"; void panel.offsetWidth; panel.style.animation = "";
   panel.innerHTML = project ? projectHTML(project) : folderHTML(current);
+  if (typeof watchCovers === "function") watchCovers();
 }
 
-// Capa com transição: passa pelas artes do projeto ao passar o mouse ou segurar o dedo
-let previewTimer = null, previewBox = null, heldPreview = false;
-function startPreview(box) {
-  if (previewBox === box) return;
-  stopPreview();
+// Capas animadas: cada card passa sozinho pelas artes do projeto, um card por vez
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const visibleCovers = new Set();
+const coverObserver = new IntersectionObserver((entries) => {
+  entries.forEach((e) => (e.isIntersecting ? visibleCovers.add(e.target) : visibleCovers.delete(e.target)));
+}, { threshold: 0.4 });
+function watchCovers() {
+  visibleCovers.clear();
+  coverObserver.disconnect();
+  document.querySelectorAll("[data-preview]").forEach((box) => { if (box.querySelector(".cover__slide")) coverObserver.observe(box); });
+}
+function advanceCover(box) {
   const slides = [...box.querySelectorAll(".cover__slide")];
-  if (!slides.length) return;
-  previewBox = box;
-  box.classList.add("is-previewing");
-  let i = 0;
-  slides[0].classList.add("is-on");
-  if (slides.length > 1) previewTimer = setInterval(() => {
-    slides[i].classList.remove("is-on");
-    i = (i + 1) % slides.length;
-    slides[i].classList.add("is-on");
-  }, 1400);
+  const frame = ((+box.dataset.frame || 0) + 1) % (slides.length + 1);
+  box.dataset.frame = frame;
+  slides.forEach((sl, i) => sl.classList.toggle("is-on", i === frame - 1));
+  box.classList.toggle("is-previewing", frame > 0);
 }
-function stopPreview() {
-  clearInterval(previewTimer);
-  if (previewBox) {
-    previewBox.classList.remove("is-previewing");
-    previewBox.querySelectorAll(".cover__slide").forEach((s) => s.classList.remove("is-on"));
-  }
-  previewBox = null;
+let coverTurn = 0;
+if (!REDUCED) setInterval(() => {
+  const boxes = [...visibleCovers].filter((b) => b.isConnected);
+  if (!boxes.length) return;
+  advanceCover(boxes[coverTurn++ % boxes.length]);
+}, 900);
+
+// Vitrine da abertura: HIVVerse, capas do editorial e Pedrinho Braga
+const SHOWCASE = [
+  ...PROJECTS.hivverse.arts.map((a) => ({ ...a, id: "hivverse" })),
+  { ...PROJECTS.ensino.arts[0], id: "ensino" },
+  { ...PROJECTS.pneumonia.arts[0], id: "pneumonia" },
+  { ...PROJECTS.msp.arts[0], id: "msp" },
+  ...PROJECTS.pedrinho.arts.map((a) => ({ ...a, id: "pedrinho" })),
+];
+let showIndex = 0;
+function renderShowcase() {
+  const box = $("#showcase");
+  box.innerHTML = SHOWCASE.map((a, i) =>
+    `<button class="showcase__slide${i === 0 ? " is-on" : ""}" data-goto="${a.id}" tabindex="${i === 0 ? 0 : -1}">
+      <img ${i < 2 ? `src="${a.img}"` : `data-src="${a.img}"`} alt="${L(PROJECTS[a.id].title)}"></button>`).join("") +
+    `<p class="showcase__label" id="showcase-label"></p>`;
+  setShowcaseLabel();
 }
-let holdTimer = null;
-document.addEventListener("pointerover", (e) => {
-  if (e.pointerType !== "mouse") return;
-  const box = e.target.closest("[data-preview]");
-  if (box) startPreview(box);
-});
-document.addEventListener("pointerout", (e) => {
-  if (e.pointerType !== "mouse") return;
-  const box = e.target.closest("[data-preview]");
-  if (box && !box.contains(e.relatedTarget)) stopPreview();
-});
-document.addEventListener("pointerdown", (e) => {
-  if (e.pointerType === "mouse") return;
-  const box = e.target.closest("[data-preview]");
-  if (!box) return;
-  heldPreview = false;
-  holdTimer = setTimeout(() => { heldPreview = true; startPreview(box); }, 350);
-});
-["pointerup", "pointercancel"].forEach((ev) => document.addEventListener(ev, (e) => {
-  if (e.pointerType === "mouse") return;
-  clearTimeout(holdTimer);
-  if (previewBox) stopPreview();
-}));
-document.addEventListener("contextmenu", (e) => { if (e.target.closest("[data-preview]")) e.preventDefault(); });
+function setShowcaseLabel() {
+  const a = SHOWCASE[showIndex];
+  $("#showcase-label").textContent = L(PROJECTS[a.id].title);
+}
+function nextShowcase() {
+  const slides = document.querySelectorAll(".showcase__slide");
+  slides[showIndex].classList.remove("is-on"); slides[showIndex].tabIndex = -1;
+  showIndex = (showIndex + 1) % slides.length;
+  slides[showIndex].classList.add("is-on"); slides[showIndex].tabIndex = 0;
+  const ahead = slides[(showIndex + 1) % slides.length].querySelector("img[data-src]");
+  if (ahead) { ahead.src = ahead.dataset.src; ahead.removeAttribute("data-src"); }
+  setShowcaseLabel();
+}
+if (!REDUCED) setInterval(nextShowcase, 2800);
 
 // Troca de idioma: textos fixos (data-i18n), placeholders e rótulos acessíveis
 function applyLang(next) {
@@ -235,15 +242,20 @@ function applyLang(next) {
   document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   renderFolders();
   renderPanel();
+  if ($("#showcase-label")) setShowcaseLabel();
 }
 
 document.addEventListener("click", (e) => {
+  const go = e.target.closest("[data-goto]");
+  if (go) {
+    project = go.dataset.goto; current = PROJECTS[project].folder;
+    renderFolders(); renderPanel(); $("#trabalho").scrollIntoView({ block: "start" }); return;
+  }
   const lg = e.target.closest("[data-lang]");
   if (lg) { applyLang(lg.dataset.lang); return; }
   const f = e.target.closest("[data-folder]");
   if (f) { current = f.dataset.folder; project = null; renderFolders(); renderPanel(); return; }
   const pr = e.target.closest("[data-project]");
-  if (pr && heldPreview) { heldPreview = false; return; }
   if (pr) { project = pr.dataset.project; renderPanel(); $("#trabalho").scrollIntoView({ block: "start" }); return; }
   if (e.target.closest("[data-back]")) { project = null; renderPanel(); return; }
   const art = e.target.closest("[data-art]");
@@ -270,4 +282,5 @@ document.addEventListener("keydown", (e) => {
 
 $("#form").addEventListener("submit", (e) => { e.preventDefault(); $("#form-ok").hidden = false; e.target.reset(); });
 
+renderShowcase();
 applyLang(lang);
