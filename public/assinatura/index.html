@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Assinatura de e-mail · Adriano JS Felix</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light; --bg: #fff; --bg-2: #eaf5fd; --ink: #14202c; --muted: #5b7282; --line: #d4eafa; --blue: #7cc0ef; }
+    * { box-sizing: border-box; min-width: 0; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Inter, system-ui, sans-serif; }
+    main { max-width: 760px; margin: 0 auto; padding: 48px max(5vw, 16px) 64px; }
+    h1 { font: 400 clamp(1.9rem, 4vw, 2.6rem)/1.1 Fraunces, Georgia, serif; margin: 0 0 .5rem; }
+    .lead { color: var(--muted); margin: 0 0 2rem; }
+    .stage { background: var(--bg-2); border-radius: 18px; padding: clamp(16px, 4vw, 32px); overflow-x: auto; }
+    .stage__paper { background: #fff; border-radius: 12px; padding: 24px; border: 1.5px solid var(--line); display: inline-block; min-width: 100%; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin: 1.25rem 0 2.5rem; }
+    .btn { display: inline-flex; align-items: center; gap: .5rem; background: #fff; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 999px; padding: .7rem 1.3rem; font: 600 .95rem Inter, sans-serif; cursor: pointer; }
+    .btn:hover { background: #cfe8fb; }
+    .ok { color: #1f7a4a; font-weight: 600; }
+    h2 { font: 600 1.25rem Fraunces, Georgia, serif; margin: 0 0 .75rem; }
+    ol { padding-left: 1.2rem; margin: 0; }
+    li { margin-bottom: .5rem; }
+    code { background: var(--bg-2); border-radius: 6px; padding: .05rem .35rem; font-size: .9em; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Assinatura de e-mail</h1>
+    <p class="lead">Clique em copiar e cole nas configurações do Gmail. Funciona também no app do celular depois de salva no computador.</p>
+
+    <div class="stage"><div class="stage__paper" id="sig"></div></div>
+
+    <div class="actions">
+      <button class="btn" id="copy" type="button">Copiar assinatura</button>
+      <span class="ok" id="ok" role="status" hidden>Copiada! Agora cole no Gmail.</span>
+    </div>
+
+    <h2>Como colocar no Gmail</h2>
+    <ol>
+      <li>No computador, abra o Gmail e vá em <strong>⚙️ → Ver todas as configurações → Geral</strong>.</li>
+      <li>Em <strong>Assinatura</strong>, clique em <strong>Criar nova</strong>, dê o nome <code>Contato</code> e cole com <strong>Ctrl+V</strong> (no Mac, <strong>Cmd+V</strong>).</li>
+      <li>Logo abaixo, em <strong>Padrões de assinatura</strong>, escolha <code>contato@adrianojsfelix.com.br</code> e selecione <code>Contato</code> para e-mails novos e para respostas.</li>
+      <li>Role até o fim da página e clique em <strong>Salvar alterações</strong>.</li>
+    </ol>
+  </main>
+
+  <script>
+  {
+    // Endereço das imagens: sempre o domínio real, para funcionarem dentro do e-mail.
+    const BASE = /adrianojsfelix\.com\.br$/.test(location.hostname) || location.protocol === "file:" ? "https://adrianojsfelix.com.br" : location.origin;
+    const IMG = (f) => `${BASE}/assets/email/${f}`;
+    const F = "font-family:Arial,Helvetica,sans-serif;";
+
+    document.getElementById("sig").innerHTML = `
+<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;${F}color:#14202c;">
+  <tr>
+    <td valign="top" style="padding:0 18px 0 0;">
+      <a href="https://adrianojsfelix.com.br" style="text-decoration:none;"><img src="${IMG("avatar.png")}" width="88" height="88" alt="Adriano JS Felix" style="display:block;width:88px;height:88px;border:0;border-radius:44px;"></a>
+    </td>
+    <td valign="top" style="padding:0 0 0 18px;border-left:3px solid #cfe8fb;">
+      <div style="font-family:Georgia,'Times New Roman',serif;font-size:20px;line-height:24px;font-weight:bold;color:#14202c;">Adriano JS Felix</div>
+      <div style="${F}font-size:13px;line-height:20px;color:#5b7282;padding:2px 0 8px;">Ilustrador, Professor e Quadrinista</div>
+      <div style="${F}font-size:13px;line-height:20px;padding:0 0 12px;"><a href="mailto:contato@adrianojsfelix.com.br" style="color:#14202c;text-decoration:none;">contato@adrianojsfelix.com.br</a></div>
+      <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+        <tr>
+          <td style="padding:0 8px 0 0;">
+            <a href="https://wa.me/5585998371052" style="display:inline-block;background:#25d366;color:#ffffff;${F}font-size:13px;font-weight:bold;line-height:16px;text-decoration:none;padding:8px 14px;border-radius:999px;white-space:nowrap;"><img src="${IMG("whatsapp.png")}" width="16" height="16" alt="" style="vertical-align:middle;border:0;margin-right:6px;">WhatsApp</a>
+          </td>
+          <td style="padding:0;">
+            <a href="https://adrianojsfelix.com.br" style="display:inline-block;background:#cfe8fb;color:#14202c;${F}font-size:13px;font-weight:bold;line-height:16px;text-decoration:none;padding:8px 14px;border-radius:999px;border:1px solid #14202c;white-space:nowrap;"><img src="${IMG("site.png")}" width="16" height="16" alt="" style="vertical-align:middle;border:0;margin-right:6px;">adrianojsfelix.com.br</a>
+          </td>
+        </tr>
+      </table>
+      <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin-top:12px;">
+        <tr>
+          <td style="padding:0 10px 0 0;"><a href="https://instagram.com/adrianojsfelix"><img src="${IMG("instagram.png")}" width="20" height="20" alt="Instagram" style="display:block;border:0;"></a></td>
+          <td style="padding:0 14px 0 0;"><a href="https://pinterest.com/adrianojsfelix"><img src="${IMG("pinterest.png")}" width="20" height="20" alt="Pinterest" style="display:block;border:0;"></a></td>
+          <td style="padding:0;"><img src="${IMG("assinatura.png")}" width="66" height="48" alt="Adriano JS Felix" style="display:block;border:0;"></td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>`;
+
+    document.getElementById("copy").addEventListener("click", () => {
+      const node = document.getElementById("sig");
+      const range = document.createRange(); range.selectNodeContents(node);
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch {}
+      sel.removeAllRanges();
+      const out = document.getElementById("ok");
+      out.textContent = ok ? "Copiada! Agora cole no Gmail." : "Selecione a assinatura acima com o mouse e copie com Ctrl+C.";
+      out.hidden = false;
+    });
+  }
+  </script>
+</body>
+</html>
