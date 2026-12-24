@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adriano Felix | Aprenda a Desenhar</title>
-<meta name="description" content="Ebooks Como se Desenha, brushes e cursos rápidos de desenho por Adriano Felix.">
+<meta name="description" content="Ebook Como se Desenha, brushes e mentoria de desenho por Adriano Felix.">
 <meta property="og:title" content="Adriano Felix | Aprenda a Desenhar">
 <meta property="og:description" content="Pegue grátis o ebook Como se Desenha — Básico I.">
 <meta property="og:image" content="https://adrianojsfelix.com.br/links/capa-basico-1.webp">
@@ -66,7 +66,7 @@
   .hero p{font-size:12px;font-weight:800;line-height:1.25}
   .hero .cta{margin-top:4px;align-self:flex-start;background:var(--tinta);color:#fff;font-weight:900;font-size:12px;padding:5px 10px;border-radius:999px}
   .pontos{position:absolute;bottom:8px;right:10px;display:flex;gap:5px;z-index:2}
-  .pontos button{width:9px;height:9px;border-radius:50%;border:2px solid var(--tinta);background:#fff;cursor:pointer;padding:0}
+  .pontos button{width:8px;height:8px;border-radius:50%;border:2px solid var(--tinta);background:#fff;cursor:pointer;padding:0}
   .pontos button.ativo{background:var(--tinta)}
 
   /* ---------- PERFIL ---------- */
@@ -140,7 +140,7 @@
    ================================================================= */
 const CONFIG = {
   nome: "Adriano Felix",
-  bio: 'Ilustrador que te ensina a desenhar ✏️<br><mark>Ebooks, brushes e cursos rápidos</mark>',
+  bio: 'Ilustrador que te ensina a desenhar ✏️<br><mark>Ebooks, brushes e mentoria</mark>',
   avatar: "/assets/brand/autorretrato-rosto.webp",   // sua foto (se faltar, mostra "AF")
 
   // Banner do topo. Pode ter vários slides; eles trocam sozinhos a cada 5s.
@@ -150,20 +150,23 @@ const CONFIG = {
     { tipo:"capa", imagem:"/links/capa-basico-1.webp", selo:"Grátis",
       titulo:"Como se Desenha", texto:"Básico I: mãos, pés, cabeça e blusa. Com exercícios!",
       cta:"Baixar agora →", link:"https://8549451383180.gumroad.com/l/kjwsqy" },
-    // { tipo:"imagem", imagem:"banner-brushes.webp", alt:"Pack de brushes", link:"" },
   ],
+  // Artes que passam no banner (ordem aleatória, em loop), depois da capa do ebook.
+  artes: ["arvore","arara","cidade","bone","passa","isso-ai","oni","casal"].map((n) => ({ tipo:"imagem", imagem:`/links/banner/${n}.webp`, alt:"Arte de Adriano Felix", link:"" })),
 
   botoes: [
     { icone:"🎁", titulo:"Ebook grátis", tag:"Grátis", destaque:true,
       sub:"Como se Desenha: Básico I", link:"https://8549451383180.gumroad.com/l/kjwsqy", cor:"var(--azul)" },
-    { icone:"📘", titulo:"Ebook completo", tag:"Cupom no grátis",
-      sub:"Truques, macetes e exercícios", link:"COLE_AQUI_LINK_GUMROAD_COMPLETO", cor:"var(--amarelo)" },
+    { icone:"✍️", titulo:"Mentoria", tag:"1:1", destaque:true,
+      sub:"Destrave o desenho, a pintura e encontre seu estilo",
+      link:"https://wa.me/5585998371052?text=" + encodeURIComponent("Olá, Adriano! Vim pelo seu site de links e tenho interesse na mentoria. Quero destravar no desenho e na pintura e encontrar o meu próprio estilo. Pode me passar mais informações?"),
+      cor:"var(--amarelo)" },
+    { icone:"▶️", titulo:"Canal no YouTube",
+      sub:"Desenhos e tutoriais em vídeo", link:"https://www.youtube.com/@adrianojsfelix", cor:"#fff" },
     { icone:"🖌️", titulo:"Brushes", tag:"Em breve",
       sub:"Os pincéis que eu uso nas artes", link:"", cor:"var(--rosa)" },
-    { icone:"⚡", titulo:"Cursos rápidos", tag:"Em breve",
-      sub:"Aulas curtas e direto ao ponto", link:"", cor:"var(--verde)" },
-    { icone:"▶️", titulo:"Canal no YouTube", tag:"Em breve",
-      sub:"Desenhos e tutoriais em vídeo", link:"", cor:"#fff" },
+    { icone:"🎵", titulo:"TikTok",
+      sub:"Processos e vídeos curtos de desenho", link:"https://www.tiktok.com/@_adrianojsfelix?lang=pt-BR", cor:"var(--verde)" },
     { icone:"📌", titulo:"Tutoriais no Pinterest",
       sub:"Dicas e estudos de desenho grátis", link:"https://br.pinterest.com/adrianojsfelix/", cor:"#fff" },
     { icone:"🎨", titulo:"Portfólio", tag:"Site",
@@ -173,7 +176,8 @@ const CONFIG = {
   redes: {
     instagram: "https://www.instagram.com/adrianojsfelix/",
     pinterest: "https://br.pinterest.com/adrianojsfelix/",
-    youtube:   "",                                   // cole quando o canal existir
+    youtube:   "https://www.youtube.com/@adrianojsfelix",
+    tiktok:    "https://www.tiktok.com/@_adrianojsfelix?lang=pt-BR",
     email:     "contato@adrianojsfelix.com.br",
   },
 };
@@ -193,12 +197,14 @@ teste.src = CONFIG.avatar;
 
 // banner
 const banner = $("banner");
-CONFIG.banner.forEach((s, i) => {
+const embaralhar = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const SLIDES = [...CONFIG.banner, ...embaralhar([...CONFIG.artes])];
+SLIDES.forEach((s, i) => {
   const el = document.createElement(ok(s.link) ? "a" : "div");
   el.className = "slide" + (i === 0 ? " ativo" : "");
   if (ok(s.link)) { el.href = s.link; el.target = "_blank"; el.rel = "noopener"; }
   if (s.tipo === "imagem") {
-    el.innerHTML = `<img class="cheia" src="${s.imagem}" alt="${s.alt || ""}">`;
+    el.innerHTML = `<img class="cheia" ${i < 2 ? `src="${s.imagem}"` : `data-src="${s.imagem}"`} alt="${s.alt || ""}">`;
   } else {
     el.innerHTML = `<div class="hero">
         <img class="capa" src="${s.imagem}" alt="Capa do ebook ${s.titulo}">
@@ -210,13 +216,15 @@ CONFIG.banner.forEach((s, i) => {
   }
   banner.appendChild(el);
 });
-if (CONFIG.banner.length > 1) {
+if (SLIDES.length > 1) {
   const slides = [...banner.querySelectorAll(".slide")];
   const pts = document.createElement("div"); pts.className = "pontos";
   let atual = 0;
   const ir = (n) => {
     slides[atual].classList.remove("ativo"); pts.children[atual].classList.remove("ativo");
     atual = n; slides[atual].classList.add("ativo"); pts.children[atual].classList.add("ativo");
+    const prox = slides[(atual + 1) % slides.length].querySelector("img[data-src]");
+    if (prox) { prox.src = prox.dataset.src; prox.removeAttribute("data-src"); }
   };
   slides.forEach((_, i) => {
     const b = document.createElement("button");
@@ -226,7 +234,7 @@ if (CONFIG.banner.length > 1) {
     pts.appendChild(b);
   });
   banner.appendChild(pts);
-  setInterval(() => ir((atual + 1) % slides.length), 5000);
+  setInterval(() => ir((atual + 1) % slides.length), 4000);
 }
 
 // botões
@@ -251,6 +259,7 @@ const ICONES = {
   instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>',
   pinterest:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.3-5.4s-.3-.7-.3-1.6c0-1.5.9-2.7 2-2.7.9 0 1.4.7 1.4 1.5 0 .9-.6 2.3-.9 3.6-.3 1.1.5 2 1.6 2 1.9 0 3.4-2 3.4-5 0-2.6-1.9-4.4-4.5-4.4-3.1 0-4.9 2.3-4.9 4.7 0 .9.4 1.9.8 2.5.1.1.1.2.1.3l-.3 1.2c0 .2-.2.3-.4.2-1.4-.6-2.2-2.6-2.2-4.2 0-3.4 2.5-6.6 7.2-6.6 3.8 0 6.7 2.7 6.7 6.3 0 3.7-2.4 6.8-5.6 6.8-1.1 0-2.2-.6-2.5-1.3l-.7 2.6c-.2.9-.9 2.1-1.4 2.9A10 10 0 1 0 12 2z"/></svg>',
   youtube:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9L15.5 12z"/></svg>',
+  tiktok:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2-2.8V9a6.3 6.3 0 1 0 5.3 6.2V8.6a7.8 7.8 0 0 0 4.4 1.4V6.7a4.5 4.5 0 0 1-4.4-4.7z"/></svg>',
   email:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>',
 };
 const redes = $("redes");
