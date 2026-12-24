@@ -13,7 +13,7 @@ const I18N = {
     "bio.quote": "“O homem faz o que pode, até o destino se revelar.” · O Último Samurai, 2003",
     "work.title": "Meu trabalho", "work.top": "Voltar ao topo",
     
-    "ebook.tag": "Ebook", "ebook.lead": "Truques, macetes e exercícios para desenhar mãos, pés, cabeça e blusa, do jeito que eu ensino nas aulas.", "ebook.note": "Feito para quem está começando ou quer destravar o traço.", "ebook.cta": "Quero o ebook", "ebook.alt": "Capa do ebook Como se Desenha – Básico I",
+    "ebook.tag": "Ebook grátis", "ebook.lead": "Truques, macetes e exercícios para desenhar mãos, pés, cabeça e blusa, do jeito que eu ensino nas aulas.", "ebook.note": "Feito para quem está começando ou quer destravar o traço.", "ebook.cta": "Baixar grátis", "ebook.alt": "Capa do ebook Como se Desenha – Básico I",
     "foot.title": "Mande uma carta",
     "foot.text": "Gostou do que viu e quer conversar sobre um projeto? Escreva aqui e vamos ver onde essa história vai dar.",
     "foot.small": "Site desenhado por Adriano JS Felix.",
@@ -32,7 +32,7 @@ const I18N = {
     "bio.quote": "“A man does what he can, until his destiny is revealed.” · The Last Samurai, 2003",
     "work.title": "My work", "work.top": "Back to top",
     
-    "ebook.tag": "Ebook · in Portuguese", "ebook.lead": "Tips, tricks and exercises to draw hands, feet, heads and shirts, the way I teach in my classes.", "ebook.note": "Made for beginners and anyone who wants to loosen up their line. The ebook is written in Portuguese.", "ebook.cta": "Get the ebook", "ebook.alt": "Cover of the ebook Como se Desenha – Básico I (How to Draw – Basics I)",
+    "ebook.tag": "Free ebook · in Portuguese", "ebook.lead": "Tips, tricks and exercises to draw hands, feet, heads and shirts, the way I teach in my classes.", "ebook.note": "Made for beginners and anyone who wants to loosen up their line. The ebook is written in Portuguese.", "ebook.cta": "Download for free", "ebook.alt": "Cover of the ebook Como se Desenha – Básico I (How to Draw – Basics I)",
     "foot.title": "Send a letter",
     "foot.text": "Liked what you saw and want to talk about a project? Write here and let's see where this story goes.",
     "foot.small": "Website designed by Adriano JS Felix.",
