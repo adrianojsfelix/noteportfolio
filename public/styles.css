@@ -163,6 +163,21 @@ h2 { font: 400 clamp(2rem, 4vw, 3rem)/1.1 var(--serif); margin: .25rem 0 2rem; }
 .video p { position: absolute; left: 60px; bottom: 18px; margin: 0; font-size: .8rem; font-weight: 600; color: #14202c; background: var(--paper); padding: .15rem .55rem; border-radius: 999px; }
 .note { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 1.5rem; }
 
+/* ebook */
+.ebook { background: var(--bg-2); padding-block: clamp(3rem, 6vw, 5rem); border-top: 1px solid var(--line); }
+.ebook__row { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.ebook__cover { display: block; transform: rotate(-3deg); transition: transform .25s; }
+.ebook__cover:hover { transform: rotate(-1deg) translateY(-4px); }
+.ebook__cover img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1.5px solid #14202c; box-shadow: 8px 8px 0 #14202c; background: #fff; }
+.ebook__tag { display: inline-block; margin: 0 0 .75rem; font: 600 .8rem var(--sans); color: #14202c; background: var(--paper); border: 1.5px solid #14202c; border-radius: 999px; padding: .15rem .7rem; }
+.ebook__title { font: 400 clamp(2rem, 4.5vw, 3.2rem)/1.05 var(--serif); margin: 0 0 1rem; text-align: left; }
+.ebook__title span { color: var(--muted); font-size: .6em; white-space: nowrap; }
+.ebook__lead { font: 400 clamp(1.1rem, 2vw, 1.35rem)/1.5 var(--serif); margin: 0 0 .5rem; max-width: 34em; }
+.ebook__note { color: var(--muted); margin: 0 0 1.75rem; max-width: 34em; }
+.ebook__btn { font-size: 1rem; padding: .8rem 1.5rem; background: #14202c; color: #fff; }
+.ebook__btn .i-star { color: var(--blue-soft); }
+.ebook__btn:hover { background: #22364a; }
+
 /* rodapé */
 .footer { background: var(--foot); color: var(--ink); padding-block: clamp(3rem, 6vw, 4.5rem); padding-bottom: calc(clamp(3rem, 6vw, 4.5rem) + env(safe-area-inset-bottom, 0px)); }
 .footer__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); }
@@ -199,6 +214,8 @@ h2 { font: 400 clamp(2rem, 4vw, 3rem)/1.1 var(--serif); margin: .25rem 0 2rem; }
   .menu__row { gap: .5rem; height: 68px; }
   .logo__sig { width: 72px; height: 52px; }
   .bio, .footer__grid, .welcome { grid-template-columns: minmax(0, 1fr); }
+  .ebook__row { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .ebook__cover { width: min(180px, 50%); }
   .showcase { transform: none; }
   .welcome { gap: 0; }
   .welcome__text { display: contents; }
